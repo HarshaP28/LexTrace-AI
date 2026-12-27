@@ -191,28 +191,40 @@ def test_upload_endpoint_validates_deduplicates_and_versions() -> None:
     assert bad.status_code == 422
 
     # Valid HTML upload succeeds
+    short_code = f"TEST_CYBER_{uuid.uuid4().hex[:5].upper()}"
     ok = c.post(
         "/api/documents/upload",
         files={"file": ("custom_rules.html", html_bytes, "text/html")},
         data={
             "title": "Test Custom Cyber Rules",
-            "short_code": f"TEST_CYBER_{uuid.uuid4().hex[:5].upper()}",
+            "short_code": short_code,
             "doc_type": "rules",
             "applicability_status": "DRAFT",
         },
         headers={"X-CSRF-Token": csrf},
     )
-    assert ok.status_code == 201, ok.text
-    assert ok.json()["parse_status"] in {"parsed", "partial"}
+    try:
+        assert ok.status_code == 201, ok.text
+        assert ok.json()["parse_status"] in {"parsed", "partial"}
 
-    # Duplicate upload returns 409 Conflict
-    dup = c.post(
-        "/api/documents/upload",
-        files={"file": ("renamed.html", html_bytes, "text/html")},
-        data={"title": "Dup", "short_code": "DUP_CODE"},
-        headers={"X-CSRF-Token": csrf},
-    )
-    assert dup.status_code == 409
+        # Duplicate upload returns 409 Conflict
+        dup = c.post(
+            "/api/documents/upload",
+            files={"file": ("renamed.html", html_bytes, "text/html")},
+            data={"title": "Dup", "short_code": "DUP_CODE"},
+            headers={"X-CSRF-Token": csrf},
+        )
+        assert dup.status_code == 409
+    finally:
+        # Clean up test document & rebuild vector index so live corpus stays spotless
+        s = get_settings()
+        with get_connection(s.db_path) as conn:
+            conn.execute("DELETE FROM documents WHERE short_code = ?", (short_code,))
+            conn.execute("DELETE FROM sections_fts WHERE short_code = ?", (short_code,))
+            if s.embedding_enabled:
+                VectorStore(s.vector_path).rebuild(
+                    conn, get_embedder(s.embedding_model, s.resolve_path(s.embedding_cache_dir))
+                )
 
 
 def test_llm_timeout_falls_back_honestly_and_hallucinated_quote_is_refused() -> None:

@@ -11,17 +11,25 @@ export function EvaluationView() {
   const [error, setError] = useState<string | null>(null)
 
   async function loadRuns() {
-    const res = await apiFetch<{ runs: EvalRun[] }>('/api/eval/runs')
-    setRuns(res.runs)
-    if (res.runs.length > 0 && !activeRun) {
-      await openRun(res.runs[0].id!)
+    try {
+      const res = await apiFetch<{ runs: EvalRun[] }>('/api/eval/runs')
+      setRuns(res.runs)
+      if (res.runs.length > 0 && !activeRun) {
+        await openRun(res.runs[0].id!)
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load evaluation history.')
     }
   }
 
   async function openRun(runId: string) {
-    const res = await apiFetch<{ run: EvalRun; results: EvalResultRow[] }>(`/api/eval/runs/${runId}`)
-    setActiveRun(res.run)
-    setResults(res.results)
+    try {
+      const res = await apiFetch<{ run: EvalRun; results: EvalResultRow[] }>(`/api/eval/runs/${runId}`)
+      setActiveRun(res.run)
+      setResults(res.results)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load evaluation run details.')
+    }
   }
 
   async function triggerRun(dataset: 'dataset_40' | 'holdout_unseen') {

@@ -126,6 +126,10 @@ export default function App() {
   useEffect(() => {
     if (!user || !activeMatterId) {
       setThreads([])
+      setActiveThreadId(null)
+      setMessages([])
+      setSelectedCitations([])
+      setActiveSection(null)
       return
     }
     void loadThreads(activeMatterId)
@@ -154,48 +158,73 @@ export default function App() {
   async function handleCreateMatter(e: FormEvent) {
     e.preventDefault()
     if (newMatterTitle.trim().length < 2) return
-    const created = await apiFetch<Matter>('/api/matters', {
-      method: 'POST',
-      body: JSON.stringify({ title: newMatterTitle.trim() }),
-    })
-    setNewMatterTitle('')
-    await loadMatters()
-    setActiveMatterId(created.id)
+    setWsError(null)
+    try {
+      const created = await apiFetch<Matter>('/api/matters', {
+        method: 'POST',
+        body: JSON.stringify({ title: newMatterTitle.trim() }),
+      })
+      setNewMatterTitle('')
+      await loadMatters()
+      setActiveMatterId(created.id)
+    } catch (err) {
+      setWsError(err instanceof Error ? err.message : 'Failed to create matter.')
+    }
   }
 
   async function handleRenameMatter(m: Matter) {
     const next = window.prompt('Rename legal matter:', m.title)
     if (!next || next.trim().length < 2) return
-    await apiFetch(`/api/matters/${m.id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ title: next.trim(), description: m.description }),
-    })
-    await loadMatters()
+    setWsError(null)
+    try {
+      await apiFetch(`/api/matters/${m.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ title: next.trim(), description: m.description }),
+      })
+      await loadMatters()
+    } catch (err) {
+      setWsError(err instanceof Error ? err.message : 'Failed to rename matter.')
+    }
   }
 
   async function handleDeleteMatter(m: Matter) {
     if (!window.confirm(`Delete matter "${m.title}" and all its threads?`)) return
-    await apiFetch(`/api/matters/${m.id}`, { method: 'DELETE' })
-    if (activeMatterId === m.id) setActiveMatterId(null)
-    await loadMatters()
+    setWsError(null)
+    try {
+      await apiFetch(`/api/matters/${m.id}`, { method: 'DELETE' })
+      if (activeMatterId === m.id) setActiveMatterId(null)
+      await loadMatters()
+    } catch (err) {
+      setWsError(err instanceof Error ? err.message : 'Failed to delete matter.')
+    }
   }
 
   async function handleCreateThread(e: FormEvent) {
     e.preventDefault()
     if (!activeMatterId || newThreadTitle.trim().length < 2) return
-    const created = await apiFetch<ThreadSummary>('/api/threads', {
-      method: 'POST',
-      body: JSON.stringify({ matter_id: activeMatterId, title: newThreadTitle.trim() }),
-    })
-    setNewThreadTitle('')
-    await loadThreads(activeMatterId)
-    setActiveThreadId(created.id)
+    setWsError(null)
+    try {
+      const created = await apiFetch<ThreadSummary>('/api/threads', {
+        method: 'POST',
+        body: JSON.stringify({ matter_id: activeMatterId, title: newThreadTitle.trim() }),
+      })
+      setNewThreadTitle('')
+      await loadThreads(activeMatterId)
+      setActiveThreadId(created.id)
+    } catch (err) {
+      setWsError(err instanceof Error ? err.message : 'Failed to create thread.')
+    }
   }
 
   async function handleDeleteThread(t: ThreadSummary) {
     if (!window.confirm(`Delete thread "${t.title}"?`)) return
-    await apiFetch(`/api/threads/${t.id}`, { method: 'DELETE' })
-    if (activeMatterId) await loadThreads(activeMatterId)
+    setWsError(null)
+    try {
+      await apiFetch(`/api/threads/${t.id}`, { method: 'DELETE' })
+      if (activeMatterId) await loadThreads(activeMatterId)
+    } catch (err) {
+      setWsError(err instanceof Error ? err.message : 'Failed to delete thread.')
+    }
   }
 
   async function handleAsk(promptText?: string) {
