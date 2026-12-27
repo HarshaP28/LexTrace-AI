@@ -29,6 +29,8 @@ import { EvaluationView } from './components/EvaluationView'
 import { PinnedView } from './components/PinnedView'
 import { SystemAndLogsView } from './components/SystemAndLogsView'
 import { LegalBriefCard } from './components/LegalBriefCard'
+import { CommandPalette } from './components/CommandPalette'
+import { CommencementTimeline } from './components/CommencementTimeline'
 import type {
   Citation,
   CorpusDocument,
@@ -106,7 +108,20 @@ export default function App() {
   const [asking, setAsking] = useState(false)
   const [wsError, setWsError] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
+  const [paletteOpen, setPaletteOpen] = useState(false)
   const [searchHits, setSearchHits] = useState<Array<{ thread_id: string; matter_id: string; thread_title: string; matter_title: string; content: string }> | null>(null)
+
+  // Global Ctrl+K / Cmd+K shortcut for instant legal command palette
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPaletteOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     apiFetch<{ user: UserInfo; csrf_token: string }>('/api/auth/me')
@@ -415,16 +430,34 @@ export default function App() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0 text-xs">
+        <div className="flex items-center gap-2.5 shrink-0 text-xs">
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            className="hidden lg:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-700/80 text-slate-300 hover:text-white text-[11px] transition"
+            title="Open Command Palette (Ctrl+K)"
+          >
+            <Search className="w-3 h-3 text-brass-300" />
+            <span>Quick Search</span>
+            <kbd className="px-1.5 py-0.5 rounded bg-navy-950 border border-navy-700 text-[9.5px] font-mono text-slate-400">
+              Ctrl K
+            </kbd>
+          </button>
           <span
-            className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-navy-900 border border-navy-700 text-[10px] text-emerald-300"
+            className="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] text-emerald-200 font-medium"
             title="Offline Hybrid ONNX retrieval — research queries remain on this machine"
           >
-            <Lock className="w-2.5 h-2.5" /> Local &amp; Private
+            <Lock className="w-2.5 h-2.5" /> Local
           </span>
-          <span className="hidden md:inline text-slate-200 font-medium truncate max-w-[140px]" title={user.email}>
-            {user.full_name}
-          </span>
+          <div
+            className="hidden md:flex items-center gap-2 pl-2 border-l border-navy-800"
+            title={user.email}
+          >
+            <span className="w-7 h-7 rounded-full bg-brass-500/25 border border-brass-300/40 text-brass-100 text-[11px] font-bold flex items-center justify-center">
+              {user.full_name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase()}
+            </span>
+            <span className="text-slate-200 font-medium truncate max-w-[120px]">{user.full_name}</span>
+          </div>
           <button
             type="button"
             onClick={() => void handleLogout()}
@@ -436,6 +469,17 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onNavigate={(nextTab) => setTab(nextTab)}
+        onRunQuery={(q) => {
+          setTab('workspace')
+          void handleAsk(q)
+        }}
+        onOpenSection={(sectionId) => void openSection(sectionId)}
+      />
 
       {tab === 'library' && (
         <LibraryView
@@ -693,46 +737,56 @@ export default function App() {
               </div>
             )}
 
-            {/* Empty State — Executive Guided Research Cards */}
+            {/* Empty State — Flagship Hero Desk + Guided Research + Live DPDP Timeline */}
             {briefPairs.length === 0 && !asking && (
-              <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-                <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-widest text-brass-600">
-                    Authoritative Legal Research Workspace
+              <div className="space-y-4 animate-fade-up">
+                <div className="hero-navy-mesh text-white rounded-2xl p-6 card-elevated space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-brass-200">
+                      Authoritative Legal Intelligence Desk
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-emerald-200">
+                      Hybrid BM25 + BGE ONNX
+                    </span>
                   </div>
-                  <h2 className="text-base font-semibold text-navy-950 mt-1">
-                    {activeMatter ? activeMatter.title : 'Begin a Cited Statutory Inquiry'}
-                  </h2>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Every answer is restricted to the indexed Indian IT and Data Protection corpus. If reliable evidence is unavailable, LexTrace AI explicitly declines rather than guessing.
-                  </p>
+                  <div>
+                    <h2 className="font-legal text-2xl font-medium leading-tight tracking-tight">
+                      {activeMatter ? activeMatter.title : 'Precision Statutory Research for Indian Cyber & Privacy Law'}
+                    </h2>
+                    <p className="text-xs text-slate-300 mt-1.5 leading-relaxed max-w-xl">
+                      Every claim links to a deterministically verified quotation from official Gazette PDFs. Unsupported, out-of-scope, or nonexistent-section inquiries are explicitly declined.
+                    </p>
+                  </div>
+                  <div className="brass-divider" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {GUIDED_QUERIES.map((g) => (
+                      <button
+                        key={g.query}
+                        type="button"
+                        onClick={() => void handleAsk(g.query)}
+                        className="text-left p-3 rounded-xl border border-white/12 bg-white/7 hover:bg-white/12 hover:border-brass-300/50 transition flex flex-col gap-1 backdrop-blur-xs"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[9.5px] font-bold uppercase tracking-wider text-brass-200">
+                            {g.group}
+                          </span>
+                          <span
+                            className={`text-[9px] font-semibold px-1.5 py-0.5 rounded border ${
+                              g.tag === 'Should Decline'
+                                ? 'bg-amber-400/20 text-amber-200 border-amber-300/40'
+                                : 'bg-white/10 text-slate-200 border-white/15'
+                            }`}
+                          >
+                            {g.tag}
+                          </span>
+                        </div>
+                        <span className="text-xs text-white/95 leading-snug">{g.query}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {GUIDED_QUERIES.map((g) => (
-                    <button
-                      key={g.query}
-                      type="button"
-                      onClick={() => void handleAsk(g.query)}
-                      className="text-left p-3 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-navy-700/60 transition flex flex-col gap-1"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-navy-700">
-                          {g.group}
-                        </span>
-                        <span
-                          className={`text-[9px] font-semibold px-1.5 py-0.5 rounded border ${
-                            g.tag === 'Should Decline'
-                              ? 'bg-amber-50 text-amber-800 border-amber-200'
-                              : 'bg-white text-slate-600 border-slate-200'
-                          }`}
-                        >
-                          {g.tag}
-                        </span>
-                      </div>
-                      <span className="text-xs text-slate-800 leading-snug">{g.query}</span>
-                    </button>
-                  ))}
-                </div>
+
+                <CommencementTimeline />
               </div>
             )}
 

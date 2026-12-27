@@ -1,7 +1,58 @@
 import { useEffect, useState } from 'react'
-import { Play, CheckCircle2, XCircle, Loader2, BarChart3 } from 'lucide-react'
+import { Play, CheckCircle2, XCircle, Loader2, BarChart3, ShieldCheck } from 'lucide-react'
 import { apiFetch } from '../api'
 import type { EvalResultRow, EvalRun } from '../types'
+
+function MetricRing({
+  label,
+  value,
+  sub,
+  tone = 'emerald',
+}: {
+  label: string
+  value: number
+  sub: string
+  tone?: 'emerald' | 'navy' | 'brass'
+}) {
+  const radius = 30
+  const circ = 2 * Math.PI * radius
+  const clamped = Math.max(0, Math.min(100, value))
+  const offset = circ - (clamped / 100) * circ
+  const stroke =
+    tone === 'emerald' ? '#059669' : tone === 'brass' ? '#b89352' : '#0d1d36'
+
+  return (
+    <div className="bg-white rounded-2xl border border-slate-200/90 card-elevated p-4 flex items-center gap-4">
+      <div className="relative w-18 h-18 shrink-0">
+        <svg viewBox="0 0 76 76" className="w-full h-full -rotate-90">
+          <circle cx="38" cy="38" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="7" />
+          <circle
+            cx="38"
+            cy="38"
+            r={radius}
+            fill="none"
+            stroke={stroke}
+            strokeWidth="7"
+            strokeLinecap="round"
+            strokeDasharray={circ}
+            strokeDashoffset={offset}
+            className="transition-all duration-700"
+          />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center text-xs font-bold font-mono text-navy-950">
+          {value.toFixed(0)}%
+        </div>
+      </div>
+      <div className="min-w-0">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{label}</div>
+        <div className="text-xl font-bold text-navy-950 font-mono leading-tight mt-0.5">
+          {value.toFixed(1)}%
+        </div>
+        <div className="text-[10.5px] text-slate-400 mt-0.5 truncate">{sub}</div>
+      </div>
+    </div>
+  )
+}
 
 export function EvaluationView() {
   const [runs, setRuns] = useState<EvalRun[]>([])
@@ -54,24 +105,38 @@ export function EvaluationView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Compute real per-category pass rates directly from loaded results
+  const categoryStats = Object.entries(
+    results.reduce<Record<string, { total: number; passed: number }>>((acc, row) => {
+      if (!acc[row.category]) acc[row.category] = { total: 0, passed: 0 }
+      acc[row.category].total += 1
+      if (row.citation_hit && row.refusal_match) acc[row.category].passed += 1
+      return acc
+    }, {}),
+  )
+
   return (
-    <div className="p-6 max-w-6xl mx-auto space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-        <div>
-          <h2 className="text-lg font-semibold text-navy-900 flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-brass-500" />
-            Live Evaluation Dashboard
+    <div className="p-6 max-w-6xl mx-auto space-y-6 animate-fade-up">
+      {/* Hero Banner */}
+      <div className="hero-navy-mesh text-white rounded-2xl p-6 card-elevated flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-brass-200">
+            <ShieldCheck className="w-3.5 h-3.5" /> Live Benchmark Suite · Zero Hardcoded Scores
+          </div>
+          <h2 className="text-xl font-semibold tracking-tight flex items-center gap-2">
+            <BarChart3 className="w-5 h-5 text-brass-300" />
+            Citation Verification &amp; Evaluation Dashboard
           </h2>
-          <p className="text-xs text-slate-500">
-            Executes the real retrieval + verification pipeline. No hardcoded scores or question-ID shortcuts. CEHPOINT floor: 80% citation accuracy.
+          <p className="text-xs text-slate-300 max-w-xl">
+            Executes the real retrieval + verification pipeline on every run. CEHPOINT minimum floor: 80% citation accuracy.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             disabled={running}
             onClick={() => void triggerRun('dataset_40')}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-navy-900 text-white text-xs font-medium hover:bg-navy-800 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brass-500 hover:bg-brass-600 text-navy-950 text-xs font-bold transition disabled:opacity-50"
           >
             {running ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
             Run 40-Q Benchmark
@@ -80,7 +145,7 @@ export function EvaluationView() {
             type="button"
             disabled={running}
             onClick={() => void triggerRun('holdout_unseen')}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-navy-900 text-xs font-medium hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition disabled:opacity-50"
           >
             Run 10-Q Holdout
           </button>
@@ -88,85 +153,141 @@ export function EvaluationView() {
       </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">{error}</div>
+        <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">{error}</div>
       )}
 
       {activeRun && (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              { label: 'Citation Accuracy', val: `${activeRun.citation_accuracy.toFixed(1)}%`, sub: 'Target ≥95% (Min 80%)' },
-              { label: 'Retrieval Recall', val: `${activeRun.retrieval_recall.toFixed(1)}%`, sub: `Cit. Recall: ${activeRun.citation_recall.toFixed(1)}%` },
-              { label: 'Refusal Accuracy', val: `${activeRun.refusal_accuracy.toFixed(1)}%`, sub: `False Accept: ${activeRun.false_acceptance_rate.toFixed(1)}%` },
-              { label: 'Unsupported Rate', val: `${activeRun.unsupported_citation_rate.toFixed(1)}%`, sub: `Avg ${activeRun.avg_latency_ms}ms / p95 ${activeRun.p95_latency_ms}ms` },
-            ].map((k) => (
-              <div key={k.label} className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-                <div className="text-[11px] font-medium text-slate-500">{k.label}</div>
-                <div className="text-2xl font-bold text-navy-900 mt-1">{k.val}</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">{k.sub}</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <MetricRing
+              label="Citation Accuracy"
+              value={activeRun.citation_accuracy}
+              sub="Min 80% · Target ≥95%"
+              tone="emerald"
+            />
+            <MetricRing
+              label="Retrieval Recall"
+              value={activeRun.retrieval_recall}
+              sub={`Cit. Recall: ${activeRun.citation_recall.toFixed(1)}%`}
+              tone="navy"
+            />
+            <MetricRing
+              label="Refusal Accuracy"
+              value={activeRun.refusal_accuracy}
+              sub={`False Accept: ${activeRun.false_acceptance_rate.toFixed(1)}%`}
+              tone="brass"
+            />
+            <MetricRing
+              label="Verified Quote Rate"
+              value={100 - activeRun.unsupported_citation_rate}
+              sub={`Avg ${activeRun.avg_latency_ms}ms / p95 ${activeRun.p95_latency_ms}ms`}
+              tone="emerald"
+            />
+          </div>
+
+          {/* Live Category Breakdown + Run Selector */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 card-elevated p-5 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-navy-950">
+                Measured Accuracy by Question Category
               </div>
-            ))}
+              <div className="space-y-2.5">
+                {categoryStats.map(([cat, st]) => {
+                  const pct = st.total ? (st.passed / st.total) * 100 : 0
+                  return (
+                    <div key={cat} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-medium text-slate-700 capitalize">{cat.replace(/_/g, ' ')}</span>
+                        <span className="font-mono text-navy-900 font-semibold">
+                          {st.passed}/{st.total} ({pct.toFixed(0)}%)
+                        </span>
+                      </div>
+                      <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-navy-900 to-brass-500 transition-all duration-500"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 card-elevated p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Verdict</span>
+                  {activeRun.passed ? (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                      <CheckCircle2 className="w-3.5 h-3.5" /> PASS
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold">
+                      <XCircle className="w-3.5 h-3.5" /> FAIL
+                    </span>
+                  )}
+                </div>
+                <div className="text-sm font-bold text-navy-950">{activeRun.dataset_name}</div>
+                <div className="text-xs text-slate-600 space-y-1 font-mono bg-slate-50 rounded-lg p-3 border border-slate-100">
+                  <div>Mode: {activeRun.mode_used}</div>
+                  <div>Precision: {activeRun.citation_precision.toFixed(2)}%</div>
+                  <div>Unsupported: {activeRun.unsupported_citation_rate.toFixed(2)}%</div>
+                  <div>p95 Latency: {activeRun.p95_latency_ms} ms</div>
+                </div>
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  Run History
+                </label>
+                <select
+                  value={activeRun.id || activeRun.run_id || ''}
+                  onChange={(e) => void openRun(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+                >
+                  {runs.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.dataset_name} — {r.citation_accuracy}% ({r.mode_used})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2">
-              {activeRun.passed ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> PASS
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-semibold">
-                  <XCircle className="w-3.5 h-3.5" /> FAIL
-                </span>
-              )}
-              <span className="font-medium text-navy-900">{activeRun.dataset_name}</span>
-              <span className="text-slate-500">· Mode: {activeRun.mode_used} · Precision: {activeRun.citation_precision.toFixed(1)}%</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-slate-500">History:</span>
-              <select
-                value={activeRun.id || activeRun.run_id || ''}
-                onChange={(e) => void openRun(e.target.value)}
-                className="rounded border border-slate-300 px-2 py-1 text-xs bg-white"
-              >
-                {runs.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.dataset_name} — {r.citation_accuracy}% ({r.mode_used})
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <div className="bg-white rounded-2xl border border-slate-200/90 card-elevated overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[10px]">
+              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[10px] tracking-wider">
                 <tr>
-                  <th className="px-3 py-2.5">ID</th>
-                  <th className="px-3 py-2.5">Category</th>
-                  <th className="px-3 py-2.5">Question</th>
-                  <th className="px-3 py-2.5">Expected</th>
-                  <th className="px-3 py-2.5">Result</th>
-                  <th className="px-3 py-2.5">Latency</th>
+                  <th className="px-4 py-3">ID</th>
+                  <th className="px-4 py-3">Category</th>
+                  <th className="px-4 py-3">Question</th>
+                  <th className="px-4 py-3">Expected</th>
+                  <th className="px-4 py-3">Measured Result</th>
+                  <th className="px-4 py-3 text-right">Latency</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {results.map((row) => (
-                  <tr key={row.question_id} className="hover:bg-slate-50">
-                    <td className="px-3 py-2 font-mono font-medium text-navy-900">{row.question_id}</td>
-                    <td className="px-3 py-2 text-slate-500">{row.category}</td>
-                    <td className="px-3 py-2 max-w-xs">{row.question_text}</td>
-                    <td className="px-3 py-2 font-mono text-[10px] text-slate-600">
-                      {row.expected_refusal ? 'REFUSAL' : row.expected_refs.join(', ')}
+                  <tr key={row.question_id} className="hover:bg-slate-50/80 transition">
+                    <td className="px-4 py-2.5 font-mono font-bold text-navy-900">{row.question_id}</td>
+                    <td className="px-4 py-2.5 text-slate-500 capitalize">{row.category.replace(/_/g, ' ')}</td>
+                    <td className="px-4 py-2.5 max-w-xs text-slate-800">{row.question_text}</td>
+                    <td className="px-4 py-2.5 font-mono text-[10px] text-slate-600">
+                      {row.expected_refusal ? 'DECLINE / REFUSAL' : row.expected_refs.join(', ')}
                     </td>
-                    <td className="px-3 py-2">
+                    <td className="px-4 py-2.5">
                       {row.citation_hit && row.refusal_match ? (
-                        <span className="text-emerald-700 font-medium">✓ {row.notes}</span>
+                        <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> {row.notes}
+                        </span>
                       ) : (
-                        <span className="text-rose-700 font-medium">✗ {row.notes}</span>
+                        <span className="inline-flex items-center gap-1 text-rose-700 font-medium">
+                          <XCircle className="w-3.5 h-3.5 shrink-0" /> {row.notes}
+                        </span>
                       )}
                     </td>
-                    <td className="px-3 py-2 font-mono text-slate-500">{row.latency_ms} ms</td>
+                    <td className="px-4 py-2.5 font-mono text-slate-500 text-right">{row.latency_ms} ms</td>
                   </tr>
                 ))}
               </tbody>
@@ -176,7 +297,7 @@ export function EvaluationView() {
       )}
 
       {!activeRun && !running && (
-        <div className="bg-white rounded-xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
+        <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center text-sm text-slate-500">
           No evaluation runs recorded yet. Click <strong>Run 40-Q Benchmark</strong> to execute the live pipeline.
         </div>
       )}

@@ -2,6 +2,7 @@ import { useState, FormEvent } from 'react'
 import { Upload, BookOpen, ExternalLink, AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react'
 import { apiFetch, badgeForStatus } from '../api'
 import type { CorpusDocument } from '../types'
+import { CommencementTimeline } from './CommencementTimeline'
 
 interface Props {
   documents: CorpusDocument[]
@@ -70,6 +71,8 @@ export function LibraryView({ documents, onUploaded, onBrowseDoc }: Props) {
         </div>
         <span className="text-xs font-medium text-slate-600">{documents.length} active document(s)</span>
       </div>
+
+      <CommencementTimeline />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {documents.map((doc) => {
