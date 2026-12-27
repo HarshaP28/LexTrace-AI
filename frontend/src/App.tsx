@@ -740,8 +740,14 @@ export default function App() {
             {/* Empty State — Flagship Hero Desk + Guided Research + Live DPDP Timeline */}
             {briefPairs.length === 0 && !asking && (
               <div className="space-y-4 animate-fade-up">
-                <div className="hero-navy-mesh text-white rounded-2xl p-6 card-elevated space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="hero-navy-mesh text-white rounded-2xl p-6 card-elevated space-y-4 relative overflow-hidden">
+                  <img
+                    src="/images/hero-legal-ai.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover opacity-28 mix-blend-screen pointer-events-none select-none"
+                  />
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-brass-200">
                       Authoritative Legal Intelligence Desk
                     </span>
@@ -749,7 +755,7 @@ export default function App() {
                       Hybrid BM25 + BGE ONNX
                     </span>
                   </div>
-                  <div>
+                  <div className="relative z-10">
                     <h2 className="font-legal text-2xl font-medium leading-tight tracking-tight">
                       {activeMatter ? activeMatter.title : 'Precision Statutory Research for Indian Cyber & Privacy Law'}
                     </h2>
@@ -757,8 +763,8 @@ export default function App() {
                       Every claim links to a deterministically verified quotation from official Gazette PDFs. Unsupported, out-of-scope, or nonexistent-section inquiries are explicitly declined.
                     </p>
                   </div>
-                  <div className="brass-divider" />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="brass-divider relative z-10" />
+                  <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {GUIDED_QUERIES.map((g) => (
                       <button
                         key={g.query}

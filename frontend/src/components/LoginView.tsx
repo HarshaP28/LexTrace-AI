@@ -39,6 +39,11 @@ export function LoginView({ onAuthenticated }: Props) {
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#eef1f6]">
       {/* Left Executive Showcase Panel */}
       <section className="hidden lg:flex lg:col-span-7 hero-navy-mesh text-white p-12 flex-col justify-between relative overflow-hidden">
+        <img
+          src="/images/hero-legal-ai.png"
+          alt="LexTrace AI floating statutory layers and verified citation network"
+          className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-screen pointer-events-none select-none"
+        />
         <div className="relative z-10 flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-brass-500/20 border border-brass-300/40 flex items-center justify-center shadow-lg">
             <Scale className="w-5 h-5 text-brass-200" />

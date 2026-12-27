@@ -72,6 +72,27 @@ export function LibraryView({ documents, onUploaded, onBrowseDoc }: Props) {
         <span className="text-xs font-medium text-slate-600">{documents.length} active document(s)</span>
       </div>
 
+      <div className="hero-navy-mesh rounded-2xl overflow-hidden card-elevated grid grid-cols-1 md:grid-cols-12 items-center text-white">
+        <div className="md:col-span-7 p-6 space-y-2">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-brass-200">
+            Cryptographically Verified Repository
+          </div>
+          <h3 className="font-legal text-2xl font-medium leading-tight">
+            Authoritative Indian IT &amp; Data Protection Statutes
+          </h3>
+          <p className="text-xs text-slate-300 leading-relaxed max-w-lg">
+            Every source PDF and HTML statute is preserved verbatim with SHA-256 content addressing, official publication dates, and per-rule phased commencement tracking. Zero case law or unverified third-party summaries.
+          </p>
+        </div>
+        <div className="md:col-span-5 h-44 md:h-full">
+          <img
+            src="/images/verified-corpus.png"
+            alt="Verified statutory corpus seal with scales of justice and law volumes"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
       <CommencementTimeline />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

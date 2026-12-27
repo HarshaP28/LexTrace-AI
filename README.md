@@ -1,6 +1,14 @@
 # LexTrace AI — Cited Legal Research Assistant for Indian IT & Data Protection Law
 
+<p align="center">
+  <img src="frontend/public/images/hero-legal-ai.png" alt="LexTrace AI — Verified Statutory Citation Network" width="100%" />
+</p>
+
 **LexTrace AI** is a self-hosted, citation-verified legal research workspace built for law-firm associates working on Indian IT and Data Protection law. Every substantive claim links to an exact, deterministically verified statutory provision — and unsupported, out-of-scope, or nonexistent-section questions receive an honest refusal.
+
+<p align="center">
+  <img src="frontend/public/images/verified-corpus.png" alt="LexTrace AI — SHA-256 Verified Legal Corpus" width="76%" />
+</p>
 
 > **Disclaimer:** LexTrace AI is a professional legal research tool, **not** legal advice. Verify final citations and commencement notifications against official Gazette publications.
 
