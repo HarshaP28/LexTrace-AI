@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Protocol
 
+# pyrefly: ignore[missing-import]
 from pydantic import BaseModel, Field
 
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+# pyrefly: ignore[missing-import]
 from fastapi import APIRouter, Depends
 
 from app.core.config import PROJECT_ROOT, get_settings

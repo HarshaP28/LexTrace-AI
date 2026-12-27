@@ -7,8 +7,11 @@ import uuid
 from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
 
+# pyrefly: ignore[missing-import]
 from fastapi import FastAPI, Request, Response
+# pyrefly: ignore[missing-import]
 from fastapi.middleware.cors import CORSMiddleware
+# pyrefly: ignore[missing-import]
 from fastapi.responses import JSONResponse
 
 from app.api import auth, documents, eval as eval_api, health, research, system, uploads, workspace

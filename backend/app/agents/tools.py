@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
+# pyrefly: ignore[missing-import]
 from pydantic import BaseModel, Field
 
 from app.retrieval.embeddings import EmbeddingService

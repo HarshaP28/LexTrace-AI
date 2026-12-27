@@ -7,7 +7,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+# pyrefly: ignore[missing-import]
 from pydantic import Field
+# pyrefly: ignore[missing-import]
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]

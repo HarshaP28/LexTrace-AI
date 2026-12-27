@@ -6,6 +6,7 @@ import threading
 import time
 from collections import defaultdict, deque
 
+# pyrefly: ignore[missing-import]
 from fastapi import HTTPException, Request, status
 
 

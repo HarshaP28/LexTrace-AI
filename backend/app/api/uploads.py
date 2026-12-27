@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 from typing import Literal
 
+# pyrefly: ignore[missing-import]
 from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 
 from app.core.config import get_settings

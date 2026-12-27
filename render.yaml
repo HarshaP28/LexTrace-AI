@@ -1,0 +1,46 @@
+# Render Blueprint for one-click cloud deployment of LexTrace AI.
+# Connect your GitHub repository in Render -> New -> Blueprint.
+# See docs/DEPLOYMENT.md for post-deploy verification steps.
+
+services:
+  - type: web
+    name: lextrace-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: lextrace-data
+      mountPath: /app/data/storage
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: EMBEDDING_ENABLED
+        value: "true"
+      - key: LLM_PROVIDER
+        value: extractive
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SEED_ADMIN_EMAIL
+        value: associate@lextrace.local
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: lextrace-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

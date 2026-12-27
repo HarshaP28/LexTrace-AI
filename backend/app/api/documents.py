@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 from dataclasses import asdict
+# pyrefly: ignore[missing-import]
 from fastapi import APIRouter, Query
 
 from app.core.config import get_settings

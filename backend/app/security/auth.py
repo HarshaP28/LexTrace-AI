@@ -9,8 +9,11 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
+# pyrefly: ignore[missing-import]
 from argon2 import PasswordHasher
+# pyrefly: ignore[missing-import]
 from argon2.exceptions import VerifyMismatchError
+# pyrefly: ignore[missing-import]
 from fastapi import Cookie, Header, HTTPException, Request, status
 
 from app.core.config import get_settings
