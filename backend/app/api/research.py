@@ -9,7 +9,7 @@ import uuid
 # pyrefly: ignore[missing-import]
 from fastapi import APIRouter, Request
 # pyrefly: ignore[missing-import]
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.agents.orchestrator import run_research
 from app.core.config import get_settings
@@ -23,6 +23,14 @@ router = APIRouter(prefix="/api/research", tags=["research"])
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=1500, description="Legal research question.")
     top_k: int = Field(default=8, ge=1, le=20)
+
+    @field_validator("question")
+    @classmethod
+    def _strip_and_validate_question(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 3:
+            raise ValueError("Question must contain at least 3 non-whitespace characters.")
+        return cleaned
 
 
 @router.post("/ask")

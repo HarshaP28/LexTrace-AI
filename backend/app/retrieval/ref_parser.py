@@ -15,11 +15,11 @@ class ExplicitQueryRefs:
 
 
 _SECTION_MENTION_RE = re.compile(
-    r"\b(?:sections?|sec\.?|s\.|u/s)\s*(\d{1,3}[A-Z]{0,2})(?:\(\d+\))?(?:\([a-z]+\))?\b",
+    r"\b(?:sections?|sec\.?|s\.|u/s)\s*(\d{1,4}[A-Z]{0,2})(?:\(\d+\))?(?:\([a-z]+\))?\b",
     re.I,
 )
 _RULE_MENTION_RE = re.compile(
-    r"\b(?:rules?|r\.)\s*(\d{1,2}[A-Z]?)(?:\(\d+\))?(?:\([a-z]+\))?\b",
+    r"\b(?:rules?|r\.)\s*(\d{1,4}[A-Z]?)(?:\(\d+\))?(?:\([a-z]+\))?\b",
     re.I,
 )
 

@@ -6,13 +6,12 @@ import logging
 import uuid
 from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-# pyrefly: ignore[missing-import]
 from fastapi import FastAPI, Request, Response
-# pyrefly: ignore[missing-import]
 from fastapi.middleware.cors import CORSMiddleware
-# pyrefly: ignore[missing-import]
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api import auth, documents, eval as eval_api, health, research, system, uploads, workspace
 from app.core.config import get_settings
@@ -107,6 +106,24 @@ def create_app() -> FastAPI:
     app.include_router(workspace.router)
     app.include_router(eval_api.router)
     app.include_router(system.router)
+
+    # Single-origin production SPA serving (eliminates CORS & cross-subdomain cookie blocks on Render/Docker!)
+    dist_dir = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    if dist_dir.exists() and (dist_dir / "index.html").exists():
+        assets_dir = dist_dir / "assets"
+        if assets_dir.exists():
+            app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        async def serve_spa(full_path: str) -> Response:
+            if full_path.startswith("api/"):
+                return JSONResponse(status_code=404, content={"error": "not_found", "message": "API endpoint not found."})
+            candidate = (dist_dir / full_path).resolve()
+            # Prevent path traversal outside frontend/dist
+            if full_path and candidate.is_file() and str(candidate).startswith(str(dist_dir.resolve())):
+                return FileResponse(str(candidate))
+            return FileResponse(str(dist_dir / "index.html"))
+
     return app
 
 

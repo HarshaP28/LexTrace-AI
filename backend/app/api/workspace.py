@@ -15,7 +15,7 @@ from fastapi import APIRouter, Depends, Query, Request
 # pyrefly: ignore[missing-import]
 from fastapi.responses import HTMLResponse
 # pyrefly: ignore[missing-import]
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.agents.orchestrator import run_research
 from app.core.config import get_settings
@@ -51,6 +51,14 @@ class ThreadAsk(BaseModel):
     question: str = Field(..., min_length=3, max_length=1500)
     top_k: int = Field(default=8, ge=1, le=20)
     confirm_external_llm: bool = Field(default=False)
+
+    @field_validator("question")
+    @classmethod
+    def _strip_and_validate_question(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 3:
+            raise ValueError("Question must contain at least 3 non-whitespace characters.")
+        return cleaned
 
 
 class PinCreate(BaseModel):

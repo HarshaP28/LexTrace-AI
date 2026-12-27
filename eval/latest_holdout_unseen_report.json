@@ -1,5 +1,5 @@
 {
-  "run_id": "eval_77f86dd3215d",
+  "run_id": "eval_1698bdb95e21",
   "dataset_name": "holdout_unseen",
   "mode_used": "extractive",
   "model_name": null,
@@ -11,10 +11,10 @@
   "refusal_accuracy": 100.0,
   "false_acceptance_rate": 0.0,
   "unsupported_citation_rate": 0.0,
-  "avg_latency_ms": 22.5,
-  "p95_latency_ms": 26.0,
+  "avg_latency_ms": 15.1,
+  "p95_latency_ms": 19.0,
   "passed": true,
-  "created_at": "2026-12-27T06:47:20.814537+00:00",
+  "created_at": "2026-12-27T07:43:06.467594+00:00",
   "results": [
     {
       "question_id": "H01",
@@ -41,7 +41,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 23,
+      "latency_ms": 15,
       "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Information Technology Act, 2000, Secti",
       "notes": "Matched 1/1 expected citation(s)."
     },
@@ -71,7 +71,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 20,
+      "latency_ms": 11,
       "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Information Technology Act, 2000, Secti",
       "notes": "Matched 2/2 expected citation(s)."
     },
@@ -100,7 +100,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 24,
+      "latency_ms": 16,
       "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Digital Personal Data Protection Rules,",
       "notes": "Matched 1/1 expected citation(s)."
     },
@@ -129,7 +129,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 25,
+      "latency_ms": 18,
       "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Digital Personal Data Protection Rules,",
       "notes": "Matched 1/1 expected citation(s)."
     },
@@ -158,7 +158,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 26,
+      "latency_ms": 16,
       "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Digital Personal Data Protection Act, 2",
       "notes": "Matched 1/1 expected citation(s)."
     },
@@ -187,7 +187,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 21,
+      "latency_ms": 13,
       "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Digital Personal Data Protection Act, 2",
       "notes": "Matched 1/1 expected citation(s)."
     },
@@ -216,7 +216,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 23,
+      "latency_ms": 16,
       "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Information Technology (Intermediary Gu",
       "notes": "Matched 1/1 expected citation(s)."
     },
@@ -236,7 +236,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 20,
+      "latency_ms": 12,
       "answer_preview": "LexTrace AI does not have reliable statutory evidence to answer this question. This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general",
       "notes": "Correctly refused."
     },
@@ -257,7 +257,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 20,
+      "latency_ms": 15,
       "answer_preview": "LexTrace AI does not have a record of Section 777 in the indexed Indian IT and Data Protection corpus. Rather than inventing or guessing legal text, this query has been declined. Closest existing provisions are shown separately on the right and are NOT presented as matching your ",
       "notes": "Correctly refused."
     },
@@ -277,7 +277,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 23,
+      "latency_ms": 19,
       "answer_preview": "LexTrace AI does not have reliable statutory evidence to answer this question. This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general",
       "notes": "Correctly refused."
     }

@@ -1,6 +1,6 @@
 # Independent Raw-Source Quote Audit Log — 20 Answers
 
-- **Eval run audited:** `eval_e9e9d83c3b42` (`extractive` mode, hybrid ONNX RRF)
+- **Eval run audited:** `eval_e73cb0e68139` (`extractive` mode, hybrid ONNX RRF)
 - **Verification method:** Directly opened the **original downloaded PDF/HTML files** in `data/corpus/raw/` with PyMuPDF & BeautifulSoup (bypassing SQLite completely) and checked every returned quotation substring after whitespace/dash normalization.
 
 | ID | Category | Raw-File Expected Citation Check | Raw Quote Match | Status |

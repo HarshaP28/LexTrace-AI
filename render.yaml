@@ -1,12 +1,12 @@
-# Render Blueprint for one-click cloud deployment of LexTrace AI.
-# Connect your GitHub repository in Render -> New -> Blueprint.
-# See docs/DEPLOYMENT.md for post-deploy verification steps.
+# One-Push Render Blueprint for LexTrace AI (Single-Origin Unified Service).
+# Eliminates cross-origin cookie blocks and /api proxy failures automatically.
+# Just push to GitHub -> Render -> New -> Blueprint -> Done!
 
 services:
   - type: web
-    name: lextrace-backend
+    name: lextrace-ai
     runtime: docker
-    dockerfilePath: ./backend/Dockerfile
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     plan: starter
     healthCheckPath: /api/health
@@ -30,17 +30,6 @@ services:
       - key: SEED_ADMIN_EMAIL
         value: associate@lextrace.local
       - key: SEED_ADMIN_PASSWORD
-        sync: false
-      - key: CORS_ORIGINS
-        sync: false
-
-  - type: web
-    name: lextrace-frontend
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+        value: ChangeMe!LexTrace2026
+      - key: SEED_ADMIN_NAME
+        value: Senior Associate
