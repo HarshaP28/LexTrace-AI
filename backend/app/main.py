@@ -1,4 +1,4 @@
-"""LexTrace AI — FastAPI Application Entrypoint."""
+"""LexTrace AI — FastAPI Application Entrypoint (v1.0)."""
 
 from __future__ import annotations
 
@@ -11,11 +11,12 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import documents, health, research
+from app.api import auth, documents, eval as eval_api, health, research, system, uploads, workspace
 from app.core.config import get_settings
 from app.core.errors import LexTraceError
 from app.core.logging import configure_logging, request_id_var
-from app.db.database import init_db
+from app.db.database import get_connection, init_db
+from app.security.auth import ensure_seed_user
 
 logger = logging.getLogger("lextrace.api")
 
@@ -25,9 +26,17 @@ async def lifespan(_app: FastAPI):
     settings = get_settings()
     configure_logging("INFO")
     init_db(settings.db_path)
+    with get_connection(settings.db_path) as conn:
+        ensure_seed_user(conn)
     logger.info(
         "LexTrace AI started",
-        extra={"extra_fields": {"env": settings.app_env, "provider": settings.llm_provider}},
+        extra={
+            "extra_fields": {
+                "env": settings.app_env,
+                "provider": settings.llm_provider,
+                "embedding_enabled": settings.embedding_enabled,
+            }
+        },
     )
     yield
 
@@ -37,7 +46,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="LexTrace AI API",
         description="Cited Legal Research Assistant for Indian IT and Data Protection Law.",
-        version="0.1.0-day1",
+        version="1.0.0",
         lifespan=lifespan,
     )
 
@@ -63,6 +72,7 @@ def create_app() -> FastAPI:
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
         return response
 
     @app.exception_handler(LexTraceError)
@@ -85,8 +95,13 @@ def create_app() -> FastAPI:
         )
 
     app.include_router(health.router)
+    app.include_router(auth.router)
     app.include_router(documents.router)
+    app.include_router(uploads.router)
     app.include_router(research.router)
+    app.include_router(workspace.router)
+    app.include_router(eval_api.router)
+    app.include_router(system.router)
     return app
 
 

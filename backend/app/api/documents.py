@@ -4,14 +4,45 @@ from __future__ import annotations
 
 import json
 
-from fastapi import APIRouter
+from dataclasses import asdict
+from fastapi import APIRouter, Query
 
 from app.core.config import get_settings
 from app.core.errors import NotFoundError
 from app.db.database import get_connection
 from app.retrieval.fts_store import get_cross_references
+from app.retrieval.hybrid import get_embedder, hybrid_retrieve
+from app.retrieval.vector_store import VectorStore
 
 router = APIRouter(prefix="/api", tags=["corpus"])
+
+
+@router.get("/sections/search")
+def search_sections(
+    q: str = Query(..., min_length=2, max_length=300),
+    top_k: int = Query(default=12, ge=1, le=30),
+) -> dict[str, object]:
+    settings = get_settings()
+    store = VectorStore(settings.vector_path)
+    embedder = (
+        get_embedder(settings.embedding_model, settings.resolve_path(settings.embedding_cache_dir))
+        if settings.embedding_enabled
+        else None
+    )
+    with get_connection(settings.db_path) as conn:
+        hits, diagnostics = hybrid_retrieve(
+            conn=conn,
+            query=q.strip(),
+            top_k=top_k,
+            rrf_k=settings.rrf_k,
+            vector_store=store if store.is_ready() else None,
+            embedder=embedder,
+        )
+    return {
+        "query": q.strip(),
+        "diagnostics": diagnostics,
+        "results": [asdict(h) for h in hits],
+    }
 
 
 @router.get("/documents")

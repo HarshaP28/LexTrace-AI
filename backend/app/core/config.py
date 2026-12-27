@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     upload_dir: str = "data/storage/uploads"
     vector_index_dir: str = "data/storage/vectors"
 
-    embedding_enabled: bool = False
+    embedding_enabled: bool = True
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_cache_dir: str = "data/storage/models"
 

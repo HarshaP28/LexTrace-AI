@@ -1,0 +1,50 @@
+let csrfToken = ''
+
+export function setCsrfToken(token: string) {
+  csrfToken = token
+}
+
+export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers)
+  const method = (init.method || 'GET').toUpperCase()
+  if (csrfToken && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+    headers.set('X-CSRF-Token', csrfToken)
+  }
+  if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json')
+  }
+  const resp = await fetch(path, {
+    ...init,
+    headers,
+    credentials: 'include',
+  })
+  const ct = resp.headers.get('content-type') || ''
+  const data = ct.includes('application/json') ? await resp.json() : await resp.text()
+  if (!resp.ok) {
+    const msg =
+      typeof data === 'object' && data !== null
+        ? (data as { message?: string; detail?: string }).message ||
+          (data as { detail?: string }).detail ||
+          `HTTP ${resp.status}`
+        : `HTTP ${resp.status}`
+    throw new Error(msg)
+  }
+  return data as T
+}
+
+export function badgeForStatus(status: string): { label: string; cls: string } {
+  switch (status) {
+    case 'ENACTED_COMMENCED':
+      return { label: 'Commenced', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+    case 'PARTIALLY_COMMENCED':
+      return { label: 'Partially Commenced', cls: 'bg-amber-50 text-amber-800 border-amber-200' }
+    case 'ENACTED_PENDING_COMMENCEMENT':
+      return { label: 'Pending Commencement', cls: 'bg-orange-50 text-orange-800 border-orange-200' }
+    case 'DRAFT':
+      return { label: 'Draft — Not Enforceable', cls: 'bg-rose-50 text-rose-800 border-rose-200' }
+    case 'SUPERSEDED':
+      return { label: 'Superseded', cls: 'bg-slate-100 text-slate-700 border-slate-300' }
+    default:
+      return { label: 'Unverified Upload', cls: 'bg-slate-100 text-slate-700 border-slate-300' }
+  }
+}

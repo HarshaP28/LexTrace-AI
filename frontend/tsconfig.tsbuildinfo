@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts"],"version":"5.8.3"}
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/evaluationview.tsx","./src/components/libraryview.tsx","./src/components/loginview.tsx","./src/components/pinnedview.tsx","./src/components/sectionbrowserview.tsx","./src/components/sectionviewer.tsx","./src/components/systemandlogsview.tsx"],"version":"5.8.3"}

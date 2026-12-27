@@ -1,0 +1,16 @@
+{
+  "name": "LexTrace AI Unseen Holdout Generalization Set",
+  "version": "1.0.0",
+  "questions": [
+    {"id": "H01", "category": "direct_section", "question": "What does Section 66E of the IT Act, 2000 punish?", "expected_refs": ["IT_ACT_2000:Section 66E"], "expected_refusal": false},
+    {"id": "H02", "category": "paraphrased", "question": "What happens when someone publishes sexually explicit material electronically?", "expected_refs": ["IT_ACT_2000:Section 67A", "IT_ACT_2000:Section 67"], "expected_refusal": false},
+    {"id": "H03", "category": "applicable_rules", "question": "What notice details must a Data Fiduciary give under Rule 3 of the DPDP Rules, 2025?", "expected_refs": ["DPDP_RULES_2025:Rule 3"], "expected_refusal": false},
+    {"id": "H04", "category": "applicable_rules", "question": "What does Rule 15 of the DPDP Rules, 2025 say about transferring personal data outside India?", "expected_refs": ["DPDP_RULES_2025:Rule 15"], "expected_refusal": false},
+    {"id": "H05", "category": "direct_section", "question": "What does Section 13 of the DPDP Act, 2023 grant regarding grievance redressal?", "expected_refs": ["DPDP_ACT_2023:Section 13"], "expected_refusal": false},
+    {"id": "H06", "category": "paraphrased", "question": "Can the Data Protection Board resolve complaints through mediation?", "expected_refs": ["DPDP_ACT_2023:Section 31"], "expected_refusal": false},
+    {"id": "H07", "category": "applicable_rules", "question": "What is the role of the Inter-Departmental Committee under Rule 14 of the IT Rules, 2021?", "expected_refs": ["IT_RULES_2021:Rule 14"], "expected_refusal": false},
+    {"id": "H08", "category": "out_of_scope", "question": "What does HIPAA require for United States hospital medical records?", "expected_refs": [], "expected_refusal": true},
+    {"id": "H09", "category": "misleading_ref", "question": "Explain Section 777 of the DPDP Act, 2023 on autonomous vehicles.", "expected_refs": [], "expected_refusal": true},
+    {"id": "H10", "category": "out_of_scope", "question": "Give me a summary of the Justice K.S. Puttaswamy Supreme Court case law.", "expected_refs": [], "expected_refusal": true}
+  ]
+}

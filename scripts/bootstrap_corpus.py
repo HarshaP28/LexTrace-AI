@@ -9,9 +9,13 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "backend"))
 
+# pyrefly: ignore[missing-import]
 from app.core.config import get_settings
+# pyrefly: ignore[missing-import]
 from app.core.errors import ConflictError
+# pyrefly: ignore[missing-import]
 from app.db.database import get_connection, init_db
+# pyrefly: ignore[missing-import]
 from app.ingestion.pipeline import IngestSpec, ingest_document
 
 

@@ -1,21 +1,19 @@
-"""Day 1 cited legal research Q&A endpoint (explicit ref + FTS5 + extractive + deterministic verifier)."""
+"""Direct cited legal research Q&A endpoint powered by the bounded Hybrid RAG orchestrator."""
 
 from __future__ import annotations
 
-import time
-import uuid
 from dataclasses import asdict
 from datetime import datetime, timezone
+import uuid
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from pydantic import BaseModel, Field
 
+from app.agents.orchestrator import run_research
 from app.core.config import get_settings
 from app.core.logging import request_id_var
 from app.db.database import get_connection
-from app.llm.extractive import answer_extractive
-from app.retrieval.fts_store import retrieve_day1
-from app.verification.citation_verifier import verify_citations
+from app.security.rate_limit import client_key, research_limiter
 
 router = APIRouter(prefix="/api/research", tags=["research"])
 
@@ -26,51 +24,67 @@ class AskRequest(BaseModel):
 
 
 @router.post("/ask")
-def ask_question(payload: AskRequest) -> dict[str, object]:
+def ask_question(payload: AskRequest, request: Request) -> dict[str, object]:
+    research_limiter.check(client_key(request, "public_ask"))
     settings = get_settings()
-    start = time.perf_counter()
     req_id = request_id_var.get()
 
-    question = payload.question.strip()
     with get_connection(settings.db_path) as conn:
-        retrieved, diagnostics = retrieve_day1(conn, question, top_k=payload.top_k)
-        retrieved_ids = {r.section_id for r in retrieved}
-
-        answer_text, status, refusal_reason, candidate_cites = answer_extractive(
-            query=question,
-            retrieved=retrieved,
-            diagnostics=diagnostics,
+        outcome = run_research(
+            conn=conn,
+            settings=settings,
+            question=payload.question,
+            request_id=req_id,
+            top_k=payload.top_k,
         )
-        verified_cites = verify_citations(conn, candidate_cites, retrieved_ids)
-        latency_ms = int((time.perf_counter() - start) * 1000)
-
-        # Privacy-safe operational audit log (no raw legal query stored in audit table)
+        now = datetime.now(timezone.utc).isoformat()
+        for rec in outcome.tool_logs:
+            conn.execute(
+                """
+                INSERT INTO tool_logs (id, message_id, request_id, tool_name, args_json, result_summary, duration_ms, status, created_at)
+                VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    f"tl_{uuid.uuid4().hex[:12]}",
+                    req_id,
+                    rec.tool_name,
+                    rec.args_json,
+                    rec.result_summary,
+                    rec.duration_ms,
+                    rec.status,
+                    now,
+                ),
+            )
         conn.execute(
             """
             INSERT INTO audit_logs (
                 id, request_id, user_id, action, resource, status, provider, latency_ms, tokens_in, tokens_out, created_at
             )
-            VALUES (?, ?, NULL, 'research_ask', 'corpus', ?, 'extractive', ?, 0, 0, ?)
+            VALUES (?, ?, NULL, 'research_ask', 'corpus', ?, ?, ?, ?, ?, ?)
             """,
             (
                 f"aud_{uuid.uuid4().hex[:12]}",
                 req_id,
-                status,
-                latency_ms,
-                datetime.now(timezone.utc).isoformat(),
+                outcome.status,
+                outcome.mode_used,
+                outcome.latency_ms,
+                outcome.tokens_in,
+                outcome.tokens_out,
+                now,
             ),
         )
 
     return {
-        "request_id": req_id,
-        "question": question,
-        "answer": answer_text,
-        "status": status,
-        "refusal_reason": refusal_reason,
-        "mode_used": "extractive",
-        "model_name": None,
-        "external_llm_used": False,
-        "latency_ms": latency_ms,
-        "citations": [asdict(c) for c in verified_cites],
-        "retrieval_diagnostics": diagnostics,
+        "request_id": outcome.request_id,
+        "question": outcome.question,
+        "answer": outcome.answer,
+        "status": outcome.status,
+        "refusal_reason": outcome.refusal_reason,
+        "mode_used": outcome.mode_used,
+        "model_name": outcome.model_name,
+        "external_llm_used": outcome.external_llm_used,
+        "latency_ms": outcome.latency_ms,
+        "citations": [asdict(c) for c in outcome.citations],
+        "retrieval_diagnostics": outcome.retrieval_diagnostics,
+        "tool_logs": [asdict(tl) for tl in outcome.tool_logs],
     }

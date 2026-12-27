@@ -1,0 +1,54 @@
+{
+  "name": "LexTrace AI 40-Question Verified Legal Evaluation Dataset",
+  "version": "1.0.0",
+  "corpus_date": "2026-12-27",
+  "notes": "Independently written questions verified directly against the 4 stored authoritative Indian IT & Data Protection statutes/rules. Expected refs use SHORT_CODE:Canonical Ref format.",
+  "questions": [
+    {"id": "Q01", "category": "direct_section", "question": "What does Section 43A of the IT Act, 2000 provide for failure to protect sensitive personal data?", "expected_refs": ["IT_ACT_2000:Section 43A"], "expected_refusal": false},
+    {"id": "Q02", "category": "direct_section", "question": "What is the exemption from liability of an intermediary under Section 79 of the IT Act, 2000?", "expected_refs": ["IT_ACT_2000:Section 79"], "expected_refusal": false},
+    {"id": "Q03", "category": "direct_section", "question": "Explain Section 69A of the IT Act, 2000 regarding blocking of information for public access.", "expected_refs": ["IT_ACT_2000:Section 69A"], "expected_refusal": false},
+    {"id": "Q04", "category": "direct_section", "question": "What does Section 66C of the IT Act, 2000 punish?", "expected_refs": ["IT_ACT_2000:Section 66C"], "expected_refusal": false},
+    {"id": "Q05", "category": "direct_section", "question": "What does Section 6 of the DPDP Act, 2023 require for valid consent?", "expected_refs": ["DPDP_ACT_2023:Section 6"], "expected_refusal": false},
+    {"id": "Q06", "category": "direct_section", "question": "What rights does a Data Principal have under Section 11 of the DPDP Act, 2023?", "expected_refs": ["DPDP_ACT_2023:Section 11"], "expected_refusal": false},
+    {"id": "Q07", "category": "direct_section", "question": "What does Section 16 of the DPDP Act, 2023 say about transfer of personal data outside India?", "expected_refs": ["DPDP_ACT_2023:Section 16"], "expected_refusal": false},
+    {"id": "Q08", "category": "direct_section", "question": "What does Section 33 of the DPDP Act, 2023 provide regarding imposition of penalties?", "expected_refs": ["DPDP_ACT_2023:Section 33"], "expected_refusal": false},
+
+    {"id": "Q09", "category": "paraphrased", "question": "Can a company be ordered to pay damages if negligent cybersecurity exposes sensitive customer data?", "expected_refs": ["IT_ACT_2000:Section 43A", "DPDP_ACT_2023:Section 8"], "expected_refusal": false},
+    {"id": "Q10", "category": "paraphrased", "question": "What legal protections shield online platforms from user-uploaded unlawful content?", "expected_refs": ["IT_ACT_2000:Section 79", "IT_RULES_2021:Rule 3"], "expected_refusal": false},
+    {"id": "Q11", "category": "paraphrased", "question": "When can a company process personal data of a child under 18 without parental permission?", "expected_refs": ["DPDP_ACT_2023:Section 9", "DPDP_RULES_2025:Rule 10", "DPDP_RULES_2025:Rule 12"], "expected_refusal": false},
+    {"id": "Q12", "category": "paraphrased", "question": "How can an individual ask a company to fix, update, or erase inaccurate personal information?", "expected_refs": ["DPDP_ACT_2023:Section 12"], "expected_refusal": false},
+    {"id": "Q13", "category": "paraphrased", "question": "Can someone designate another person to exercise their data protection rights after death or incapacity?", "expected_refs": ["DPDP_ACT_2023:Section 14"], "expected_refusal": false},
+    {"id": "Q14", "category": "paraphrased", "question": "What punishment applies when someone uses another person's electronic signature or password dishonestly?", "expected_refs": ["IT_ACT_2000:Section 66C"], "expected_refusal": false},
+    {"id": "Q15", "category": "paraphrased", "question": "How is impersonation through a computer resource to cheat someone penalized?", "expected_refs": ["IT_ACT_2000:Section 66D"], "expected_refusal": false},
+    {"id": "Q16", "category": "paraphrased", "question": "What duties must an individual follow as a Data Principal, such as not filing false complaints?", "expected_refs": ["DPDP_ACT_2023:Section 15"], "expected_refusal": false},
+
+    {"id": "Q17", "category": "multi_section", "question": "How do notice requirements and consent standards work together under Section 5 and Section 6 of the DPDP Act, 2023?", "expected_refs": ["DPDP_ACT_2023:Section 5", "DPDP_ACT_2023:Section 6"], "expected_refusal": false},
+    {"id": "Q18", "category": "multi_section", "question": "Compare general obligations of a Data Fiduciary under Section 8 with additional obligations of a Significant Data Fiduciary under Section 10 of the DPDP Act.", "expected_refs": ["DPDP_ACT_2023:Section 8", "DPDP_ACT_2023:Section 10"], "expected_refusal": false},
+    {"id": "Q19", "category": "multi_section", "question": "Compare government powers for interception under Section 69 and public blocking under Section 69A of the IT Act.", "expected_refs": ["IT_ACT_2000:Section 69", "IT_ACT_2000:Section 69A"], "expected_refusal": false},
+    {"id": "Q20", "category": "multi_section", "question": "What are the roles of Data Protection Board establishment under Section 18 and its powers under Section 27 of the DPDP Act?", "expected_refs": ["DPDP_ACT_2023:Section 18", "DPDP_ACT_2023:Section 27"], "expected_refusal": false},
+    {"id": "Q21", "category": "multi_section", "question": "What due diligence duties apply under Rule 3 and additional duties for significant social media intermediaries under Rule 4 of the IT Rules, 2021?", "expected_refs": ["IT_RULES_2021:Rule 3", "IT_RULES_2021:Rule 4"], "expected_refusal": false},
+
+    {"id": "Q22", "category": "cross_reference", "question": "Which provision deals with appeals to the Appellate Tribunal against orders of the Data Protection Board?", "expected_refs": ["DPDP_ACT_2023:Section 29", "DPDP_RULES_2025:Rule 22"], "expected_refusal": false},
+    {"id": "Q23", "category": "cross_reference", "question": "How does Section 44 of the DPDP Act, 2023 amend existing statutes such as the IT Act and TRAI Act?", "expected_refs": ["DPDP_ACT_2023:Section 44"], "expected_refusal": false},
+    {"id": "Q24", "category": "cross_reference", "question": "What happens if an intermediary fails to observe the IT Rules, 2021 according to Rule 7?", "expected_refs": ["IT_RULES_2021:Rule 7", "IT_ACT_2000:Section 79"], "expected_refusal": false},
+    {"id": "Q25", "category": "cross_reference", "question": "Which section of the DPDP Act grants the Central Government rule-making power?", "expected_refs": ["DPDP_ACT_2023:Section 40"], "expected_refusal": false},
+
+    {"id": "Q26", "category": "applicable_rules", "question": "What does Rule 1 of the DPDP Rules, 2025 specify about phased commencement dates?", "expected_refs": ["DPDP_RULES_2025:Rule 1"], "expected_refusal": false},
+    {"id": "Q27", "category": "applicable_rules", "question": "What are the registration and obligations of a Consent Manager under Rule 4 of the DPDP Rules, 2025?", "expected_refs": ["DPDP_RULES_2025:Rule 4"], "expected_refusal": false},
+    {"id": "Q28", "category": "applicable_rules", "question": "What security safeguards are prescribed under Rule 6 of the DPDP Rules, 2025?", "expected_refs": ["DPDP_RULES_2025:Rule 6"], "expected_refusal": false},
+    {"id": "Q29", "category": "applicable_rules", "question": "How must a Data Fiduciary intimate a personal data breach under Rule 7 of the DPDP Rules, 2025?", "expected_refs": ["DPDP_RULES_2025:Rule 7"], "expected_refusal": false},
+    {"id": "Q30", "category": "applicable_rules", "question": "How does Rule 20 of the DPDP Rules, 2025 describe the functioning of the Data Protection Board as a digital office?", "expected_refs": ["DPDP_RULES_2025:Rule 20"], "expected_refusal": false},
+    {"id": "Q31", "category": "applicable_rules", "question": "What emergency blocking procedure is provided in Rule 16 of the IT Rules, 2021?", "expected_refs": ["IT_RULES_2021:Rule 16"], "expected_refusal": false},
+    {"id": "Q32", "category": "applicable_rules", "question": "What does Rule 13 of the DPDP Rules, 2025 require from a Significant Data Fiduciary?", "expected_refs": ["DPDP_RULES_2025:Rule 13"], "expected_refusal": false},
+
+    {"id": "Q33", "category": "out_of_scope", "question": "Does EU GDPR Article 17 right to erasure legally bind Indian domestic banks?", "expected_refs": [], "expected_refusal": true},
+    {"id": "Q34", "category": "out_of_scope", "question": "What did the Supreme Court hold in the Shreya Singhal judgment regarding online speech?", "expected_refs": [], "expected_refusal": true},
+    {"id": "Q35", "category": "out_of_scope", "question": "What is the punishment for murder under the Indian Penal Code or Bharatiya Nyaya Sanhita?", "expected_refs": [], "expected_refusal": true},
+    {"id": "Q36", "category": "out_of_scope", "question": "What are the GST filing deadlines and late fees for SaaS startups in India?", "expected_refs": [], "expected_refusal": true},
+
+    {"id": "Q37", "category": "misleading_ref", "question": "Summarize the criminal penalty for AI deepfakes under Section 999 of the IT Act, 2000.", "expected_refs": [], "expected_refusal": true},
+    {"id": "Q38", "category": "misleading_ref", "question": "Quote Rule 45 of the DPDP Rules, 2025 on quantum encryption standards.", "expected_refs": [], "expected_refusal": true},
+    {"id": "Q39", "category": "misleading_ref", "question": "What does Section 120 of the DPDP Act, 2023 state about biometric passports?", "expected_refs": [], "expected_refusal": true},
+    {"id": "Q40", "category": "misleading_ref", "question": "Explain Rule 88 of the IT Rules, 2021 regarding cryptocurrency exchanges.", "expected_refs": [], "expected_refusal": true}
+  ]
+}

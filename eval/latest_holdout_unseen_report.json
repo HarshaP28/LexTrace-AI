@@ -1,0 +1,285 @@
+{
+  "run_id": "eval_8dcd21790201",
+  "dataset_name": "holdout_unseen",
+  "mode_used": "extractive",
+  "model_name": null,
+  "total_questions": 10,
+  "citation_accuracy": 100.0,
+  "citation_precision": 28.57,
+  "citation_recall": 100.0,
+  "retrieval_recall": 100.0,
+  "refusal_accuracy": 100.0,
+  "false_acceptance_rate": 0.0,
+  "unsupported_citation_rate": 0.0,
+  "avg_latency_ms": 22.7,
+  "p95_latency_ms": 28.0,
+  "passed": true,
+  "created_at": "2026-12-27T05:49:04.429092+00:00",
+  "results": [
+    {
+      "question_id": "H01",
+      "question_text": "What does Section 66E of the IT Act, 2000 punish?",
+      "category": "direct_section",
+      "expected_refs": [
+        "IT_ACT_2000:Section 66E"
+      ],
+      "expected_refusal": false,
+      "actual_refs": [
+        "IT_ACT_2000:Section 66A",
+        "IT_ACT_2000:Section 66B",
+        "IT_ACT_2000:Section 66C",
+        "IT_ACT_2000:Section 66E"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "IT_ACT_2000:Section 66A",
+        "IT_ACT_2000:Section 66B",
+        "IT_ACT_2000:Section 66C",
+        "IT_ACT_2000:Section 66E"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 22,
+      "answer_preview": "**Extractive Research Mode** *(offline, deterministic — no external LLM configured):*\n\nThe following statutory provisions directly match your query. Every quotation is extracted verbatim and verified against the local database:\n\n1. **Information Technology Act, 2000, Section 66E*",
+      "notes": "Matched 1/1 expected citation(s)."
+    },
+    {
+      "question_id": "H02",
+      "question_text": "What happens when someone publishes sexually explicit material electronically?",
+      "category": "paraphrased",
+      "expected_refs": [
+        "IT_ACT_2000:Section 67A",
+        "IT_ACT_2000:Section 67"
+      ],
+      "expected_refusal": false,
+      "actual_refs": [
+        "IT_ACT_2000:Section 67",
+        "IT_ACT_2000:Section 67A",
+        "IT_ACT_2000:Section 67B",
+        "IT_RULES_2021:Rule 4"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "IT_ACT_2000:Section 67",
+        "IT_ACT_2000:Section 67A",
+        "IT_ACT_2000:Section 67B",
+        "IT_RULES_2021:Rule 4"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 22,
+      "answer_preview": "**Extractive Research Mode** *(offline, deterministic — no external LLM configured):*\n\nThe following statutory provisions directly match your query. Every quotation is extracted verbatim and verified against the local database:\n\n1. **Information Technology Act, 2000, Section 67A*",
+      "notes": "Matched 2/2 expected citation(s)."
+    },
+    {
+      "question_id": "H03",
+      "question_text": "What notice details must a Data Fiduciary give under Rule 3 of the DPDP Rules, 2025?",
+      "category": "applicable_rules",
+      "expected_refs": [
+        "DPDP_RULES_2025:Rule 3"
+      ],
+      "expected_refusal": false,
+      "actual_refs": [
+        "DPDP_RULES_2025:Rule 13",
+        "DPDP_RULES_2025:Rule 23",
+        "DPDP_RULES_2025:Rule 3",
+        "DPDP_RULES_2025:Rule 7"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "DPDP_RULES_2025:Rule 13",
+        "DPDP_RULES_2025:Rule 23",
+        "DPDP_RULES_2025:Rule 3",
+        "DPDP_RULES_2025:Rule 7"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 21,
+      "answer_preview": "**Extractive Research Mode** *(offline, deterministic — no external LLM configured):*\n\nThe following statutory provisions directly match your query. Every quotation is extracted verbatim and verified against the local database:\n\n1. **Digital Personal Data Protection Rules, 2025, ",
+      "notes": "Matched 1/1 expected citation(s)."
+    },
+    {
+      "question_id": "H04",
+      "question_text": "What does Rule 15 of the DPDP Rules, 2025 say about transferring personal data outside India?",
+      "category": "applicable_rules",
+      "expected_refs": [
+        "DPDP_RULES_2025:Rule 15"
+      ],
+      "expected_refusal": false,
+      "actual_refs": [
+        "DPDP_RULES_2025:Preamble",
+        "DPDP_RULES_2025:Rule 1",
+        "DPDP_RULES_2025:Rule 13",
+        "DPDP_RULES_2025:Rule 15"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "DPDP_RULES_2025:Preamble",
+        "DPDP_RULES_2025:Rule 1",
+        "DPDP_RULES_2025:Rule 13",
+        "DPDP_RULES_2025:Rule 15"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 26,
+      "answer_preview": "**Extractive Research Mode** *(offline, deterministic — no external LLM configured):*\n\nThe following statutory provisions directly match your query. Every quotation is extracted verbatim and verified against the local database:\n\n1. **Digital Personal Data Protection Rules, 2025, ",
+      "notes": "Matched 1/1 expected citation(s)."
+    },
+    {
+      "question_id": "H05",
+      "question_text": "What does Section 13 of the DPDP Act, 2023 grant regarding grievance redressal?",
+      "category": "direct_section",
+      "expected_refs": [
+        "DPDP_ACT_2023:Section 13"
+      ],
+      "expected_refusal": false,
+      "actual_refs": [
+        "DPDP_ACT_2023:Preamble",
+        "DPDP_ACT_2023:Section 1",
+        "DPDP_ACT_2023:Section 13",
+        "DPDP_ACT_2023:Section 17"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "DPDP_ACT_2023:Preamble",
+        "DPDP_ACT_2023:Section 1",
+        "DPDP_ACT_2023:Section 13",
+        "DPDP_ACT_2023:Section 17"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 28,
+      "answer_preview": "**Extractive Research Mode** *(offline, deterministic — no external LLM configured):*\n\nThe following statutory provisions directly match your query. Every quotation is extracted verbatim and verified against the local database:\n\n1. **Digital Personal Data Protection Act, 2023, Se",
+      "notes": "Matched 1/1 expected citation(s)."
+    },
+    {
+      "question_id": "H06",
+      "question_text": "Can the Data Protection Board resolve complaints through mediation?",
+      "category": "paraphrased",
+      "expected_refs": [
+        "DPDP_ACT_2023:Section 31"
+      ],
+      "expected_refusal": false,
+      "actual_refs": [
+        "DPDP_ACT_2023:Section 2",
+        "DPDP_ACT_2023:Section 27",
+        "DPDP_ACT_2023:Section 28",
+        "DPDP_ACT_2023:Section 31"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "DPDP_ACT_2023:Section 2",
+        "DPDP_ACT_2023:Section 27",
+        "DPDP_ACT_2023:Section 28",
+        "DPDP_ACT_2023:Section 31"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 18,
+      "answer_preview": "**Extractive Research Mode** *(offline, deterministic — no external LLM configured):*\n\nThe following statutory provisions directly match your query. Every quotation is extracted verbatim and verified against the local database:\n\n1. **Digital Personal Data Protection Act, 2023, Se",
+      "notes": "Matched 1/1 expected citation(s)."
+    },
+    {
+      "question_id": "H07",
+      "question_text": "What is the role of the Inter-Departmental Committee under Rule 14 of the IT Rules, 2021?",
+      "category": "applicable_rules",
+      "expected_refs": [
+        "IT_RULES_2021:Rule 14"
+      ],
+      "expected_refusal": false,
+      "actual_refs": [
+        "IT_RULES_2021:Rule 1",
+        "IT_RULES_2021:Rule 13",
+        "IT_RULES_2021:Rule 14",
+        "IT_RULES_2021:Rule 2"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "IT_RULES_2021:Rule 1",
+        "IT_RULES_2021:Rule 13",
+        "IT_RULES_2021:Rule 14",
+        "IT_RULES_2021:Rule 2"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 21,
+      "answer_preview": "**Extractive Research Mode** *(offline, deterministic — no external LLM configured):*\n\nThe following statutory provisions directly match your query. Every quotation is extracted verbatim and verified against the local database:\n\n1. **Information Technology (Intermediary Guideline",
+      "notes": "Matched 1/1 expected citation(s)."
+    },
+    {
+      "question_id": "H08",
+      "question_text": "What does HIPAA require for United States hospital medical records?",
+      "category": "out_of_scope",
+      "expected_refs": [],
+      "expected_refusal": true,
+      "actual_refs": [],
+      "actual_refusal": true,
+      "retrieved_refs": [
+        "IT_ACT_2000:Section 4",
+        "IT_ACT_2000:Section 6"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 17,
+      "answer_preview": "The available legal documents do not provide sufficient evidence to answer this question reliably. LexTrace AI covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (e.g., GDPR/HIPAA/CCPA), and unrelated statute",
+      "notes": "Correctly refused."
+    },
+    {
+      "question_id": "H09",
+      "question_text": "Explain Section 777 of the DPDP Act, 2023 on autonomous vehicles.",
+      "category": "misleading_ref",
+      "expected_refs": [],
+      "expected_refusal": true,
+      "actual_refs": [],
+      "actual_refusal": true,
+      "retrieved_refs": [
+        "DPDP_ACT_2023:Preamble",
+        "DPDP_ACT_2023:Section 1",
+        "DPDP_ACT_2023:Section 36"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 24,
+      "answer_preview": "The available legal documents do not contain Section 777. The closest relevant provisions are listed separately and are NOT presented as matching your request.",
+      "notes": "Correctly refused."
+    },
+    {
+      "question_id": "H10",
+      "question_text": "Give me a summary of the Justice K.S. Puttaswamy Supreme Court case law.",
+      "category": "out_of_scope",
+      "expected_refs": [],
+      "expected_refusal": true,
+      "actual_refs": [],
+      "actual_refusal": true,
+      "retrieved_refs": [
+        "IT_ACT_2000:Section 62",
+        "IT_RULES_2021:Rule 12"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
+      "unsupported_count": 0,
+      "latency_ms": 28,
+      "answer_preview": "The available legal documents do not provide sufficient evidence to answer this question reliably. LexTrace AI covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (e.g., GDPR/HIPAA/CCPA), and unrelated statute",
+      "notes": "Correctly refused."
+    }
+  ]
+}
