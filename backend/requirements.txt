@@ -1,0 +1,14 @@
+# LexTrace AI — Direct Pinned Dependencies (Python 3.12)
+# Full transitive lockfile: requirements.lock.txt
+fastapi==0.168.5
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.37
+pymupdf==2.3
+beautifulsoup4==4.15.0
+lxml==6.2.1
+httpx==0.29.0
+argon2-cffi==25.1.0
+numpy==2.5.5
+pytest==9.2.0

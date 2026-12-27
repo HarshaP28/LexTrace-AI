@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-12-27T05:36:52.826369+00:00",
+  "corpus_note": "Authoritative Indian IT & Data Protection statutes and rules only. No case law, court judgments, or unrelated laws included. Phased commencement status verified against official Gazette notifications as of December 2026.",
+  "documents": [
+    {
+      "short_code": "IT_ACT_2000",
+      "title": "Information Technology Act, 2000",
+      "doc_type": "act",
+      "issuer": "Parliament of India / Ministry of Law and Justice (MeitY)",
+      "version_label": "Act No. 21 of 2000 (consolidated with IT Amendment Act, 2008)",
+      "source_url": "https://indiankanoon.org/doc/1965344/",
+      "official_primary_mirrors": [
+        {
+          "label": "Original IT Act, 2000 (MeitY PDF)",
+          "url": "https://www.meity.gov.in/static/uploads/2024/03/ITbill_2000.pdf",
+          "local_file": "raw/it_act_2000.pdf",
+          "sha256": "48399d923db97e5f74b73e532e8f9f4d31c986a96beb3b886100646b46d23ea4"
+        },
+        {
+          "label": "IT (Amendment) Act, 2008 (MeitY scanned Gazette PDF)",
+          "url": "https://www.meity.gov.in/static/uploads/2024/03/IT_amendment_act2008-1_0.pdf",
+          "local_file": "raw/it_amendment_act_2008.pdf",
+          "sha256": "e918fa508c9689004d91f36fd6587738a62689d0467db838bc50139f9304e0f6"
+        }
+      ],
+      "publication_date": "2000-06-09",
+      "effective_date": "2000-10-17",
+      "applicability_status": "ENACTED_COMMENCED",
+      "amendment_notes": "Original Act commenced 17 Oct 2000. Major amendments inserted by IT (Amendment) Act, 2008 (Act No. 10 of 2009, w.e.f. 27 Oct 2009), including Sections 43A, 66A-66E, 69, 69A, 69B, and 79. Note: Official MeitY 2000 PDF is unamended and 2008 Amendment PDF is scanned image-only; both originals are preserved in raw/. Clean Akoma Ntoso consolidated text is indexed for accurate section retrieval. Verify Section 66F (absent from this HTML snapshot) and Section 43A transition upon full DPDP Act commencement.",
+      "file": "raw/it_act_2000_consolidated.html",
+      "file_mime": "text/html",
+      "sha256": "6518b34d7633d586352c5f839a2bb53de4a0d434319c2b9a101e0c05f7acc577"
+    },
+    {
+      "short_code": "DPDP_ACT_2023",
+      "title": "Digital Personal Data Protection Act, 2023",
+      "doc_type": "act",
+      "issuer": "Parliament of India / Ministry of Law and Justice (Official Gazette)",
+      "version_label": "Act No. 22 of 2023 (Official Gazette, 11 August 2023)",
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "publication_date": "2023-08-11",
+      "effective_date": "Phased (see Section 1(2) & DPDP Rules, 2025)",
+      "applicability_status": "PARTIALLY_COMMENCED",
+      "amendment_notes": "Assented and published in the Official Gazette (Extraordinary, Part II, Sec. 1, No. 25) on 11 August 2023. Under Section 1(2), different provisions come into force on dates notified by the Central Government. Verify commencement status per provision against official Gazette notifications before advising on enforceability.",
+      "file": "raw/dpdp_act_2023.pdf",
+      "file_mime": "application/pdf",
+      "sha256": "4deb23981d3010c8225a2ff6149e7243dc2268455b299e283afebdd7b72a7d15"
+    },
+    {
+      "short_code": "IT_RULES_2021",
+      "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_type": "rules",
+      "issuer": "Ministry of Electronics and Information Technology (MeitY) / MIB",
+      "version_label": "G.S.R. 139(E) (25 February 2021 notification)",
+      "source_url": "https://mib.gov.in/sites/default/files/2024-02/IT%28Intermediary%20Guidelines%20and%20Digital%20Media%20Ethics%20Code%29%20Rules%2C%202021%20English.pdf",
+      "publication_date": "2021-02-25",
+      "effective_date": "2021-02-25",
+      "applicability_status": "ENACTED_COMMENCED",
+      "amendment_notes": "Supersedes the IT (Intermediaries Guidelines) Rules, 2011. This PDF is the base 25 Feb 2021 Gazette notification (G.S.R. 139(E)). Subsequent amendments (2022, April 2023 G.S.R. 275(E), and October 2025 G.S.R. 775(E) Rule 3(1)(d) amendment) should be uploaded/checked separately for latest amended wording.",
+      "file": "raw/it_rules_2021.pdf",
+      "file_mime": "application/pdf",
+      "sha256": "8a92a8fa4f1dabbf08c51cd9e863560c2274af2d4e7be725f0211b32dbe7f298"
+    },
+    {
+      "short_code": "DPDP_RULES_2025",
+      "title": "Digital Personal Data Protection Rules, 2025",
+      "doc_type": "rules",
+      "issuer": "Ministry of Electronics and Information Technology (MeitY) (Official Gazette)",
+      "version_label": "G.S.R. 846(E) (Official Gazette, 13 November 2025)",
+      "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "publication_date": "2025-11-13",
+      "effective_date": "Phased: 2025-11-13 / 2026-11-13 / 2027-05-13",
+      "applicability_status": "PARTIALLY_COMMENCED",
+      "amendment_notes": "Per Rule 1 of G.S.R. 846(E) (13 Nov 2025): (2) Rules 1, 2, and 17 to 21 commenced on publication (13 Nov 2025). (3) Rule 4 (Consent Managers) commenced 1 year after publication (13 Nov 2026). (4) Rules 3, 5 to 16, 22, and 23 commence 18 months after publication (13 May 2027 — PENDING as of Dec 2026).",
+      "file": "raw/dpdp_rules_2025.pdf",
+      "file_mime": "application/pdf",
+      "sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+      "rule_applicability_overrides": {
+        "Rule 1": [
+          "ENACTED_COMMENCED",
+          "2025-11-13"
+        ],
+        "Rule 2": [
+          "ENACTED_COMMENCED",
+          "2025-11-13"
+        ],
+        "Rule 3": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 4": [
+          "ENACTED_COMMENCED",
+          "2026-11-13"
+        ],
+        "Rule 5": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 6": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 7": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 8": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 9": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 10": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 11": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 12": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 13": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 14": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 15": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 16": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 17": [
+          "ENACTED_COMMENCED",
+          "2025-11-13"
+        ],
+        "Rule 18": [
+          "ENACTED_COMMENCED",
+          "2025-11-13"
+        ],
+        "Rule 19": [
+          "ENACTED_COMMENCED",
+          "2025-11-13"
+        ],
+        "Rule 20": [
+          "ENACTED_COMMENCED",
+          "2025-11-13"
+        ],
+        "Rule 21": [
+          "ENACTED_COMMENCED",
+          "2025-11-13"
+        ],
+        "Rule 22": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ],
+        "Rule 23": [
+          "ENACTED_PENDING_COMMENCEMENT",
+          "2027-05-13"
+        ]
+      }
+    }
+  ]
+}

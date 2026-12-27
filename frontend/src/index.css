@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0b1628;
+  --color-navy-900: #0f203a;
+  --color-navy-800: #162d4f;
+  --color-navy-700: #1f3e6b;
+  --color-brass-500: #b08d57;
+  --color-brass-100: #f4ece0;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.font-legal {
+  font-family: "Georgia", "Cambria", "Times New Roman", serif;
+}

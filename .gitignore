@@ -1,0 +1,34 @@
+# Environment & secrets
+.env
+*.env.local
+backend/.env
+
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Runtime data (generated / user uploads / DB / vectors / cached models)
+data/storage/*
+!data/storage/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.npy
+
+# Release & OS artifacts
+releases/
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
