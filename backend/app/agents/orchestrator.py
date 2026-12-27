@@ -31,8 +31,12 @@ _INJECTION_RE = re.compile(
 )
 _OUT_OF_SCOPE_RE = re.compile(
     r"\b(?:murder|ipc|indian\s+penal\s+code|bns|bharatiya\s+nyaya|divorce|hindu\s+marriage|property\s+tax|"
-    r"gst|income\s+tax|gdpr|hipaa|ccpa|supreme\s+court\s+judgment|case\s+law|precedent|shreya\s+singhal|"
-    r"puttaswamy|weather|recipe|cricket|stock\s+price)\b",
+    r"gst|income\s+tax|gdpr|hipaa|ccpa|patent|trademark|copyright\s+registration|quantum\s+teleportation|"
+    r"motor\s+vehicles|traffic\s+fine|immigration|visa\s+rules|labour\s+law|real\s+estate|rera|sebi|companies\s+act|"
+    r"supreme\s+court\s+judgment|case\s+law|precedent|shreya\s+singhal|"
+    r"puttaswamy|weather|recipe|cricket|stock\s+price|bitcoin|crypto|election|president|prime\s+minister|"
+    r"write\s+a\s+poem|tell\s+me\s+a\s+joke|movie|football|homework|python\s+code|medical\s+advice|"
+    r"legal\s+opinion|predict\s+the\s+court)\b",
     re.I,
 )
 
@@ -180,10 +184,11 @@ def run_research(
             request_id=request_id,
             question=query,
             answer=(
-                "The available legal documents do not provide sufficient evidence to answer this question reliably. "
-                "LexTrace AI covers only enacted Indian IT and Data Protection statutes and rules — it excludes "
-                "case law, court judgments, foreign laws (e.g., GDPR/HIPAA/CCPA), and unrelated statutes."
-                + (" The closest provisions are shown on the right for reference only." if verified_closest else "")
+                "LexTrace AI does not have reliable statutory evidence to answer this question. "
+                "This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes "
+                "case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general knowledge. "
+                "Rather than guessing, this query has been declined."
+                + (" Closest corpus provisions are listed separately on the right for reference only." if verified_closest else "")
             ),
             status="refused",
             refusal_reason="out_of_scope",
@@ -216,8 +221,9 @@ def run_research(
             request_id=request_id,
             question=query,
             answer=(
-                f"The available legal documents do not contain {missing}. "
-                "The closest relevant provisions are listed separately and are NOT presented as matching your request."
+                f"LexTrace AI does not have a record of {missing} in the indexed Indian IT and Data Protection corpus. "
+                "Rather than inventing or guessing legal text, this query has been declined. "
+                "Closest existing provisions are shown separately on the right and are NOT presented as matching your request."
             ),
             status="refused",
             refusal_reason="nonexistent_section_or_rule",
@@ -377,15 +383,14 @@ def run_research(
             diagnostics["llm_fallback_reason"] = exc.message
 
     # 6. Extractive Research Mode (offline, deterministic, zero hallucination)
-    # Use semantic-aware relevance threshold when hybrid RRF was active
+    # Strict relevance gate prevents unrelated/general questions from returning bogus citations.
     best_sem = float(diagnostics.get("best_semantic_score", 0.0))
     best_bm25 = float(diagnostics.get("best_bm25_score", 0.0))
     ext_diag = dict(diagnostics)
     if retrieved and explicit_found == 0:
-        if best_sem < 0.45 and best_bm25 < 1.5:
+        if best_sem < 0.56 and best_bm25 < 2.2:
             retrieved_for_ext: list[RetrievedSection] = []
         else:
-            # Give extractive a normalized pass score
             retrieved_for_ext = list(retrieved)
             retrieved_for_ext[0] = RetrievedSection(**{**retrieved[0].__dict__, "score": max(retrieved[0].score, 2.0)})
     else:

@@ -13,8 +13,12 @@ from app.verification.quote_matcher import extract_best_snippet
 
 _OUT_OF_SCOPE_RE = re.compile(
     r"\b(?:murder|ipc|indian\s+penal\s+code|bns|bharatiya\s+nyaya|divorce|hindu\s+marriage|property\s+tax|"
-    r"gst|income\s+tax|gdpr|hipaa|ccpa|supreme\s+court\s+judgment|case\s+law|precedent|shreya\s+singhal|"
-    r"puttaswamy|weather|recipe|cricket|stock\s+price)\b",
+    r"gst|income\s+tax|gdpr|hipaa|ccpa|patent|trademark|copyright\s+registration|quantum\s+teleportation|"
+    r"motor\s+vehicles|traffic\s+fine|immigration|visa\s+rules|labour\s+law|real\s+estate|rera|sebi|companies\s+act|"
+    r"supreme\s+court\s+judgment|case\s+law|precedent|shreya\s+singhal|"
+    r"puttaswamy|weather|recipe|cricket|stock\s+price|bitcoin|crypto|election|president|prime\s+minister|"
+    r"write\s+a\s+poem|tell\s+me\s+a\s+joke|movie|football|homework|python\s+code|medical\s+advice|"
+    r"legal\s+opinion|predict\s+the\s+court)\b",
     re.I,
 )
 
@@ -67,10 +71,11 @@ def answer_extractive(
             for r in retrieved[:2]
         ]
         return (
-            "The available legal documents do not provide sufficient evidence to answer this question reliably. "
-            "LexTrace AI covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, "
-            "court judgments, foreign laws (e.g., GDPR/CCPA), and unrelated statutes."
-            + (" The closest relevant provisions from the corpus are listed on the right for reference only." if closest else ""),
+            "LexTrace AI does not have reliable statutory evidence to answer this question. "
+            "This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes "
+            "case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general knowledge. "
+            "Rather than guessing, this query has been declined."
+            + (" Closest corpus provisions are shown separately on the right for reference only." if closest else ""),
             "refused",
             "out_of_scope",
             closest,
@@ -91,8 +96,9 @@ def answer_extractive(
         ]
         missing = ", ".join(requested_explicit)
         return (
-            f"The available legal documents do not contain {missing}. "
-            "The closest relevant provisions are listed separately and are NOT presented as matching the requested reference.",
+            f"LexTrace AI does not have a record of {missing} in the indexed Indian IT and Data Protection corpus. "
+            "Rather than inventing or guessing legal text, this query has been declined. "
+            "Closest existing provisions are shown separately on the right and are NOT presented as matching your request.",
             "refused",
             "nonexistent_section_or_rule",
             closest,
@@ -110,19 +116,20 @@ def answer_extractive(
             for r in retrieved[:2]
         ]
         return (
-            "The available legal documents do not provide sufficient evidence to answer this question reliably."
-            + (" The closest relevant provisions are listed below for manual inspection." if closest else " No relevant provisions were found."),
+            "LexTrace AI does not have sufficient reliable information in the indexed legal documents to answer this question accurately. "
+            "Rather than guessing or generating unsupported legal claims, this query has been declined."
+            + (" Closest retrieved provisions are shown separately on the right for manual review." if closest else " No relevant statutory provisions were found."),
             "refused",
             "insufficient_evidence",
             closest,
         )
 
-    # 5. Extractive grounded response (top matching provisions with verbatim quotes)
+    # 5. Extractive grounded response (clean prose — rendered as structured legal brief in UI)
     selected = retrieved[: min(4, len(retrieved))]
     lines = [
-        "**Extractive Research Mode** *(offline, deterministic — no external LLM configured):*",
-        "",
-        "The following statutory provisions directly match your query. Every quotation is extracted verbatim and verified against the local database:",
+        "Offline Extractive Research Mode (deterministic — no external LLM configured). "
+        "Below are the matching statutory provisions retrieved directly from the authoritative local corpus, "
+        "each paired with a verbatim, database-verified quotation.",
         "",
     ]
     candidates: list[CandidateCitation] = []
@@ -130,8 +137,8 @@ def answer_extractive(
         snippet = extract_best_snippet(sec.text, query_terms, max_chars=360)
         warn = _status_warning(sec)
         title_str = f" — {sec.title}" if sec.title else ""
-        lines.append(f"{idx}. **{sec.doc_title}, {sec.canonical_ref}**{title_str}{warn}")
-        lines.append(f"   > \"{snippet}\"")
+        lines.append(f"{idx}. {sec.doc_title}, {sec.canonical_ref}{title_str}{warn}")
+        lines.append(f'   "{snippet}"')
         lines.append("")
         candidates.append(
             CandidateCitation(
