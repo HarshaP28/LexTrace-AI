@@ -1,6 +1,6 @@
 # Independent Raw-Source Quote Audit Log — 20 Answers
 
-- **Eval run audited:** `eval_e73cb0e68139` (`extractive` mode, hybrid ONNX RRF)
+- **Eval run audited:** `eval_2f11239556cd` (`openai_compat` mode, hybrid ONNX RRF)
 - **Verification method:** Directly opened the **original downloaded PDF/HTML files** in `data/corpus/raw/` with PyMuPDF & BeautifulSoup (bypassing SQLite completely) and checked every returned quotation substring after whitespace/dash normalization.
 
 | ID | Category | Raw-File Expected Citation Check | Raw Quote Match | Status |
@@ -12,8 +12,8 @@
 | Q06 | direct_section | 1/1 matched (`DPDP_ACT_2023:Section 11`) | 1/1 matched raw PDF/HTML | **PASS** |
 | Q08 | direct_section | 1/1 matched (`DPDP_ACT_2023:Section 33`) | 1/1 matched raw PDF/HTML | **PASS** |
 | Q09 | paraphrased | 1/2 matched (`IT_ACT_2000:Section 43A`) | 1/1 matched raw PDF/HTML | **PASS** |
-| Q10 | paraphrased | 1/2 matched (`IT_RULES_2021:Rule 3`) | 1/1 matched raw PDF/HTML | **PASS** |
-| Q11 | paraphrased | 3/3 matched (`DPDP_ACT_2023:Section 9, DPDP_RULES_2025:Rule 10, DPDP_RULES_2025:Rule 12`) | 3/3 matched raw PDF/HTML | **PASS** |
+| Q10 | paraphrased | 2/2 matched (`IT_ACT_2000:Section 79, IT_RULES_2021:Rule 3`) | 2/2 matched raw PDF/HTML | **PASS** |
+| Q11 | paraphrased | 2/3 matched (`DPDP_ACT_2023:Section 9, DPDP_RULES_2025:Rule 12`) | 2/2 matched raw PDF/HTML | **PASS** |
 | Q12 | paraphrased | 1/1 matched (`DPDP_ACT_2023:Section 12`) | 1/1 matched raw PDF/HTML | **PASS** |
 | Q17 | multi_section | 2/2 matched (`DPDP_ACT_2023:Section 5, DPDP_ACT_2023:Section 6`) | 2/2 matched raw PDF/HTML | **PASS** |
 | Q19 | multi_section | 2/2 matched (`IT_ACT_2000:Section 69, IT_ACT_2000:Section 69A`) | 2/2 matched raw PDF/HTML | **PASS** |

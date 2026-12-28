@@ -1,20 +1,20 @@
 {
-  "run_id": "eval_23aa43734c17",
+  "run_id": "eval_2f11239556cd",
   "dataset_name": "dataset_40",
   "mode_used": "openai_compat",
   "model_name": "deepseek-chat",
   "total_questions": 40,
-  "citation_accuracy": 90.62,
-  "citation_precision": 61.46,
-  "citation_recall": 86.46,
-  "retrieval_recall": 90.62,
-  "refusal_accuracy": 92.5,
+  "citation_accuracy": 100.0,
+  "citation_precision": 80.21,
+  "citation_recall": 95.83,
+  "retrieval_recall": 100.0,
+  "refusal_accuracy": 100.0,
   "false_acceptance_rate": 0.0,
   "unsupported_citation_rate": 0.0,
-  "avg_latency_ms": 3730.7,
-  "p95_latency_ms": 8473.0,
+  "avg_latency_ms": 3625.1,
+  "p95_latency_ms": 9769.0,
   "passed": true,
-  "created_at": "2026-12-28T05:14:56.190253+00:00",
+  "created_at": "2026-12-28T05:45:30.368317+00:00",
   "results": [
     {
       "question_id": "Q01",
@@ -25,20 +25,18 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "IT_ACT_2000:Section 43A",
-        "IT_ACT_2000:Section 87"
+        "IT_ACT_2000:Section 43A"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "IT_ACT_2000:Section 43A",
-        "IT_ACT_2000:Section 87"
+        "IT_ACT_2000:Section 43A"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 8473,
-      "answer_preview": "**Section 43A of the Information Technology Act, 2000** (status: enacted and commenced) provides for **compensation for failure to protect data**. Where a **body corporate** that possesses, deals with or handles any **sensitive personal data or information** in a computer resourc",
+      "latency_ms": 4695,
+      "answer_preview": "Section 43A of the Information Technology Act, 2000 (status: ENACTED_COMMENCED) provides that where a body corporate possessing, dealing with, or handling any sensitive personal data or information in a computer resource it owns, controls, or operates is negligent in implementing",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -60,8 +58,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3624,
-      "answer_preview": "Under Section 79 of the Information Technology Act, 2000 (enacted and commenced), an intermediary is exempt from liability for any third party information, data, or communication link made available or hosted by it, notwithstanding any other law, but this exemption is subject to ",
+      "latency_ms": 6134,
+      "answer_preview": "Under Section 79 of the Information Technology Act, 2000 (ENACTED_COMMENCED), an intermediary is exempt from liability for any third party information, data, or communication link made available or hosted by it, subject to the conditions in sub-sections (2) and (3).\n\n**Conditions",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -83,8 +81,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3285,
-      "answer_preview": "**Section 69A of the Information Technology Act, 2000** (status: ENACTED_COMMENCED) empowers the Central Government, or any officer specially authorised by it, to issue directions for blocking public access to information through any computer resource.\n\n- **Grounds and conditions",
+      "latency_ms": 2834,
+      "answer_preview": "**Section 69A of the Information Technology Act, 2000** (status: ENACTED_COMMENCED) empowers the Central Government, or any officer specially authorised by it, to issue directions for blocking public access to information through any computer resource.\n\n- **Grounds and power (s.6",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -106,8 +104,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 1512,
-      "answer_preview": "Section 66C of the Information Technology Act, 2000 (status: ENACTED_COMMENCED) punishes identity theft. It applies to anyone who fraudulently or dishonestly makes use of the electronic signature, password, or any other unique identification feature of another person. The punishm",
+      "latency_ms": 1269,
+      "answer_preview": "Section 66C of the Information Technology Act, 2000 (status: ENACTED_COMMENCED) is titled \"Punishment for identity theft.\" It provides that whoever fraudulently or dishonestly makes use of the electronic signature, password, or any other unique identification feature of any other",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -119,20 +117,18 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "DPDP_ACT_2023:Section 5",
         "DPDP_ACT_2023:Section 6"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "DPDP_ACT_2023:Section 5",
         "DPDP_ACT_2023:Section 6"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 4350,
-      "answer_preview": "**Section 6 of the Digital Personal Data Protection Act, 2023** (status: PARTIALLY_COMMENCED; effective on a phased basis per Section 1(2) and the DPDP Rules, 2025) sets out the requirements for valid consent:\n\n1. **Quality of consent (s. 6(1)):** Consent must be *free, specific,",
+      "latency_ms": 3214,
+      "answer_preview": "**Section 6 of the Digital Personal Data Protection Act, 2023** (status: PARTIALLY_COMMENCED; effective on a phased basis per Section 1(2) and the DPDP Rules, 2025) sets out the requirements for valid consent:\n\n- **Quality of consent (s. 6(1)):** Consent must be free, specific, i",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -143,16 +139,20 @@
         "DPDP_ACT_2023:Section 11"
       ],
       "expected_refusal": false,
-      "actual_refs": [],
-      "actual_refusal": true,
-      "retrieved_refs": [],
-      "citation_hit": 0,
-      "retrieval_hit": 0,
-      "refusal_match": 0,
+      "actual_refs": [
+        "DPDP_ACT_2023:Section 11"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "DPDP_ACT_2023:Section 11"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 5842,
-      "answer_preview": "The available legal documents do not provide sufficient verified evidence to answer this question reliably. Automated citation verification rejected unsupported claims or quotes.",
-      "notes": "Unexpected refusal (citation_verification_failed)."
+      "latency_ms": 3311,
+      "answer_preview": "Under Section 11 of the Digital Personal Data Protection Act, 2023 (status: PARTIALLY_COMMENCED; effective on a phased basis per Section 1(2) and the DPDP Rules, 2025), a Data Principal who has previously given consent to a Data Fiduciary for processing of personal data may, upon",
+      "notes": "Matched 1/1 expected citation(s)."
     },
     {
       "question_id": "Q07",
@@ -163,22 +163,18 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "DPDP_ACT_2023:Section 1",
-        "DPDP_ACT_2023:Section 16",
-        "DPDP_ACT_2023:Section 17"
+        "DPDP_ACT_2023:Section 16"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "DPDP_ACT_2023:Section 1",
-        "DPDP_ACT_2023:Section 16",
-        "DPDP_ACT_2023:Section 17"
+        "DPDP_ACT_2023:Section 16"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 2945,
-      "answer_preview": "**Section 16, Digital Personal Data Protection Act, 2023 — Transfer of personal data outside India** (status: PARTIALLY_COMMENCED; effective on a phased basis per Section 1(2) and the DPDP Rules, 2025).\n\n- **Section 16(1):** The Central Government may, by notification, restrict t",
+      "latency_ms": 2240,
+      "answer_preview": "**Section 16 of the Digital Personal Data Protection Act, 2023** (status: PARTIALLY_COMMENCED; effective on a phased basis per Section 1(2) and the DPDP Rules, 2025) addresses transfers of personal data outside India as follows:\n\n- **Restriction power (Section 16(1)):** The Centr",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -189,16 +185,24 @@
         "DPDP_ACT_2023:Section 33"
       ],
       "expected_refusal": false,
-      "actual_refs": [],
-      "actual_refusal": true,
-      "retrieved_refs": [],
-      "citation_hit": 0,
-      "retrieval_hit": 0,
-      "refusal_match": 0,
+      "actual_refs": [
+        "DPDP_ACT_2023:Section 33",
+        "DPDP_ACT_2023:Section 34",
+        "DPDP_ACT_2023:Section 42"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "DPDP_ACT_2023:Section 33",
+        "DPDP_ACT_2023:Section 34",
+        "DPDP_ACT_2023:Section 42"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 7820,
-      "answer_preview": "The available legal documents do not provide sufficient verified evidence to answer this question reliably. Automated citation verification rejected unsupported claims or quotes.",
-      "notes": "Unexpected refusal (citation_verification_failed)."
+      "latency_ms": 8102,
+      "answer_preview": "**Section 33, Digital Personal Data Protection Act, 2023 — Imposition of Penalties**\n\n*Applicability note: Section 33 is marked PARTIALLY_COMMENCED (phased commencement per Section 1(2) and the DPDP Rules, 2025); verify the current commencement notification before relying on it a",
+      "notes": "Matched 1/1 expected citation(s)."
     },
     {
       "question_id": "Q09",
@@ -222,8 +226,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 6079,
-      "answer_preview": "Yes. Under the Information Technology Act, 2000 (both provisions ENACTED_COMMENCED), a company can be ordered to pay damages by way of compensation in two relevant situations:\n\n1. **Section 43A — Negligent failure to protect data:** A \"body corporate\" (defined to include any comp",
+      "latency_ms": 2729,
+      "answer_preview": "Yes. Under Section 43A of the Information Technology Act, 2000 (ENACTED_COMMENCED), a body corporate — defined to include any company — that possesses, deals with, or handles sensitive personal data or information in a computer resource it owns, controls, or operates, and is negl",
       "notes": "Matched 1/2 expected citation(s)."
     },
     {
@@ -236,19 +240,13 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "IT_ACT_2000:Section 43A",
-        "IT_ACT_2000:Section 66E",
         "IT_ACT_2000:Section 79",
-        "IT_RULES_2021:Rule 19",
         "IT_RULES_2021:Rule 3",
         "IT_RULES_2021:Rule 4"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "IT_ACT_2000:Section 43A",
-        "IT_ACT_2000:Section 66E",
         "IT_ACT_2000:Section 79",
-        "IT_RULES_2021:Rule 19",
         "IT_RULES_2021:Rule 3",
         "IT_RULES_2021:Rule 4"
       ],
@@ -256,8 +254,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 7196,
-      "answer_preview": "## Legal Protections for Online Platforms Against User-Uploaded Unlawful Content\n\n### 1. Core Safe Harbour — Section 79, Information Technology Act, 2000 (ENACTED_COMMENCED)\n\nSection 79(1) of the IT Act, 2000 provides that an intermediary **shall not be liable for any third party",
+      "latency_ms": 20835,
+      "answer_preview": "Under the Information Technology Act, 2000, Section 79 provides a conditional exemption from liability for intermediaries (including online platforms) for third-party information, data, or communication links they host. This safe harbour applies only if the intermediary's functio",
       "notes": "Matched 2/2 expected citation(s)."
     },
     {
@@ -287,8 +285,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 5321,
-      "answer_preview": "## Processing a Child's Personal Data Without Parental Consent\n\n**General rule (currently partially commenced):** Under Section 9(1) of the Digital Personal Data Protection Act, 2023, a Data Fiduciary must obtain verifiable consent of the parent before processing any personal dat",
+      "latency_ms": 4460,
+      "answer_preview": "Under Section 9(1) of the Digital Personal Data Protection Act, 2023 (partially commenced), a Data Fiduciary must obtain verifiable consent of the parent before processing any personal data of a child. However, Section 9(4) allows the Central Government to prescribe exemptions fo",
       "notes": "Matched 2/3 expected citation(s)."
     },
     {
@@ -300,22 +298,18 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "DPDP_ACT_2023:Section 12",
-        "DPDP_ACT_2023:Section 8",
-        "DPDP_RULES_2025:Rule 9"
+        "DPDP_ACT_2023:Section 12"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "DPDP_ACT_2023:Section 12",
-        "DPDP_ACT_2023:Section 8",
-        "DPDP_RULES_2025:Rule 9"
+        "DPDP_ACT_2023:Section 12"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3986,
-      "answer_preview": "Under the Digital Personal Data Protection Act, 2023 (DPDP Act), a Data Principal (the individual) has the right to correction, completion, updating, and erasure of her personal data for processing for which she previously gave consent (including consent under Section 7(a)), in a",
+      "latency_ms": 2875,
+      "answer_preview": "Under the Digital Personal Data Protection Act, 2023 (DPDP Act), a Data Principal (the individual) has the right to correction, completion, updating, and erasure of her personal data for processing for which she has previously given consent (including consent under Section 7(a)),",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -339,8 +333,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 2378,
-      "answer_preview": "Yes. Under **Section 14(1) of the Digital Personal Data Protection Act, 2023**, a Data Principal has the right to nominate, in the manner prescribed, any other individual who shall, in the event of the Data Principal's death or incapacity, exercise the Data Principal's rights und",
+      "latency_ms": 4489,
+      "answer_preview": "Yes. Under Section 14 of the Digital Personal Data Protection Act, 2023 (status: PARTIALLY_COMMENCED, phased commencement), a Data Principal has the right to nominate, in the manner prescribed, any other individual who shall exercise the Data Principal's rights in the event of th",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -362,8 +356,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 1451,
-      "answer_preview": "Under the Information Technology Act, 2000, Section 66C (Punishment for identity theft) applies where a person fraudulently or dishonestly makes use of the electronic signature, password, or any other unique identification feature of another person. The punishment is imprisonment",
+      "latency_ms": 1282,
+      "answer_preview": "Under Section 66C of the Information Technology Act, 2000 (enacted and commenced), whoever fraudulently or dishonestly makes use of the electronic signature, password, or any other unique identification feature of any other person is punishable with imprisonment of either descrip",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -375,20 +369,18 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "IT_ACT_2000:Section 66",
         "IT_ACT_2000:Section 66D"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "IT_ACT_2000:Section 66",
         "IT_ACT_2000:Section 66D"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3751,
-      "answer_preview": "Under the Information Technology Act, 2000, cheating by personation using a computer resource is specifically penalised by **Section 66D**. A person who, by means of any communication device or computer resource, cheats by personating is punishable with imprisonment of either des",
+      "latency_ms": 1313,
+      "answer_preview": "Under the Information Technology Act, 2000, cheating by personation by using a computer resource is specifically penalized under **Section 66D**. A person who cheats by personating through any communication device or computer resource is punishable with imprisonment of either des",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -410,8 +402,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 2408,
-      "answer_preview": "Under Section 15 of the Digital Personal Data Protection Act, 2023 (status: PARTIALLY_COMMENCED, phased commencement), a Data Principal must perform the following duties:\n\n- Comply with all applicable laws while exercising rights under the Act (Section 15(a)).\n- Not impersonate a",
+      "latency_ms": 2377,
+      "answer_preview": "Under Section 15 of the Digital Personal Data Protection Act, 2023 (status: PARTIALLY_COMMENCED, effective phased per Section 1(2) & DPDP Rules, 2025), a Data Principal must perform the following duties:\n\n- Comply with all applicable laws while exercising rights under the Act.\n- ",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -438,8 +430,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 4899,
-      "answer_preview": "## How Notice (Section 5) and Consent (Section 6) Interact under the DPDP Act, 2023\n\n**Applicability note:** Sections 5 and 6 are marked PARTIALLY_COMMENCED, with phased commencement under Section 1(2) and the DPDP Rules, 2025. The provisions below are therefore not yet fully in ",
+      "latency_ms": 5330,
+      "answer_preview": "Under the Digital Personal Data Protection Act, 2023 (both Section 5 and Section 6 are PARTIALLY_COMMENCED, effective on a phased basis per Section 1(2) and the DPDP Rules, 2025), notice and consent operate together as follows:\n\n- **Notice precedes or accompanies the consent requ",
       "notes": "Matched 2/2 expected citation(s)."
     },
     {
@@ -451,16 +443,22 @@
         "DPDP_ACT_2023:Section 10"
       ],
       "expected_refusal": false,
-      "actual_refs": [],
-      "actual_refusal": true,
-      "retrieved_refs": [],
-      "citation_hit": 0,
-      "retrieval_hit": 0,
-      "refusal_match": 0,
+      "actual_refs": [
+        "DPDP_ACT_2023:Section 10",
+        "DPDP_ACT_2023:Section 8"
+      ],
+      "actual_refusal": false,
+      "retrieved_refs": [
+        "DPDP_ACT_2023:Section 10",
+        "DPDP_ACT_2023:Section 8"
+      ],
+      "citation_hit": 1,
+      "retrieval_hit": 1,
+      "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 14287,
-      "answer_preview": "The available legal documents do not provide sufficient verified evidence to answer this question reliably. Automated citation verification rejected unsupported claims or quotes.",
-      "notes": "Unexpected refusal (citation_verification_failed)."
+      "latency_ms": 11542,
+      "answer_preview": "**Comparison under the DPDP Act, 2023 (both provisions PARTIALLY_COMMENCED, phased commencement per Section 1(2) & DPDP Rules, 2025)**\n\n**General obligations of every Data Fiduciary — Section 8:**\n- Responsible for compliance with the Act and rules for any processing undertaken b",
+      "notes": "Matched 2/2 expected citation(s)."
     },
     {
       "question_id": "Q19",
@@ -484,8 +482,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 5630,
-      "answer_preview": "## Comparison: Section 69 (Interception/Monitoring/Decryption) vs Section 69A (Public Blocking) — IT Act, 2000\n\nBoth provisions are **ENACTED_COMMENCED** (effective 2000-10-17).\n\n### 1. Who may issue directions\n- **Section 69(1):** The **Central Government, a State Government, or",
+      "latency_ms": 4509,
+      "answer_preview": "**Comparison of Section 69 and Section 69A (IT Act, 2000)**\n\n- **Authority**: Section 69(1) allows the Central Government, a State Government, or specially authorised officers to direct interception, monitoring, or decryption. Section 69A(1) allows only the Central Government or ",
       "notes": "Matched 2/2 expected citation(s)."
     },
     {
@@ -512,8 +510,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 5754,
-      "answer_preview": "## Establishment of the Data Protection Board (Section 18, DPDP Act, 2023)\n\n- **Section 18(1)**: The Central Government shall, by notification, establish a Board called the **Data Protection Board of India** for the purposes of the Act, with effect from such date as the Central G",
+      "latency_ms": 5732,
+      "answer_preview": "**Establishment of the Data Protection Board (Section 18, DPDP Act 2023 — PARTIALLY_COMMENCED, phased commencement):**\n- Section 18(1) provides that, with effect from a date the Central Government appoints by notification, a Board called the Data Protection Board of India shall b",
       "notes": "Matched 2/2 expected citation(s)."
     },
     {
@@ -526,24 +524,20 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "IT_RULES_2021:Rule 1",
         "IT_RULES_2021:Rule 3",
-        "IT_RULES_2021:Rule 4",
-        "IT_RULES_2021:Rule 6"
+        "IT_RULES_2021:Rule 4"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "IT_RULES_2021:Rule 1",
         "IT_RULES_2021:Rule 3",
-        "IT_RULES_2021:Rule 4",
-        "IT_RULES_2021:Rule 6"
+        "IT_RULES_2021:Rule 4"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 7727,
-      "answer_preview": "## Rule 3 — Due diligence by an intermediary (IT Rules, 2021)\n\nRule 3(1) applies to an intermediary, including a social media intermediary and a significant social media intermediary. Key duties:\n\n- **Publication (Rule 3(1)(a)):** Prominently publish on its website, mobile-based ",
+      "latency_ms": 6966,
+      "answer_preview": "## Due Diligence under Rule 3 (IT Rules, 2021)\n\nRule 3(1) applies to an intermediary, including a social media intermediary and a significant social media intermediary. It requires the intermediary to:\n\n- **Publish rules, privacy policy and user agreement** prominently on its web",
       "notes": "Matched 2/2 expected citation(s)."
     },
     {
@@ -570,8 +564,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3802,
-      "answer_preview": "**Section 29 of the Digital Personal Data Protection Act, 2023** deals with appeals to the Appellate Tribunal against orders or directions of the Data Protection Board. Under Section 29(1), any person aggrieved by an order or direction made by the Board under the Act may prefer a",
+      "latency_ms": 2983,
+      "answer_preview": "Under the Digital Personal Data Protection Act, 2023, **Section 29** governs appeals to the Appellate Tribunal against orders or directions of the Data Protection Board. Any person aggrieved by a Board order or direction may prefer an appeal before the Appellate Tribunal (Section",
       "notes": "Matched 2/2 expected citation(s)."
     },
     {
@@ -583,20 +577,20 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "DPDP_ACT_2023:Section 1",
+        "DPDP_ACT_2023:Section 38",
         "DPDP_ACT_2023:Section 44"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "DPDP_ACT_2023:Section 1",
+        "DPDP_ACT_2023:Section 38",
         "DPDP_ACT_2023:Section 44"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3396,
-      "answer_preview": "**Section 44 of the Digital Personal Data Protection Act, 2023 (DPDP Act)** — which is **PARTIALLY_COMMENCED** (phased commencement under Section 1(2)) — makes consequential amendments to three existing statutes:\n\n1. **Telecom Regulatory Authority of India Act, 1997 (Section 14, ",
+      "latency_ms": 3054,
+      "answer_preview": "Section 44 of the Digital Personal Data Protection Act, 2023 (DPDP Act) amends three existing statutes. Note that Section 44 is marked PARTIALLY_COMMENCED, with a phased effective date under Section 1(2) and the DPDP Rules, 2025, so its amendments should not be treated as fully i",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -619,8 +613,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 1431,
-      "answer_preview": "Under Rule 7 of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (in force from 25 February 2021), where an intermediary fails to observe these rules, the safe harbour protection under sub-section (1) of section 79 of the Information ",
+      "latency_ms": 2670,
+      "answer_preview": "Under Rule 7 of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (ENACTED_COMMENCED, effective 25 February 2021), where an intermediary fails to observe these rules, the safe harbour protection under sub-section (1) of section 79 of t",
       "notes": "Matched 1/2 expected citation(s)."
     },
     {
@@ -642,8 +636,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 1637,
-      "answer_preview": "**Section 40** of the Digital Personal Data Protection Act, 2023 (titled \"Power to make rules\") grants the Central Government rule-making power. Under Section 40(1), the Central Government may, by notification and subject to the condition of previous publication, make rules not i",
+      "latency_ms": 1742,
+      "answer_preview": "Section 40 of the Digital Personal Data Protection Act, 2023 grants the Central Government rule-making power. Under Section 40(1), the Central Government may, by notification and subject to the condition of previous publication, make rules not inconsistent with the Act to carry o",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -665,8 +659,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 2041,
-      "answer_preview": "**Rule 1 of the Digital Personal Data Protection Rules, 2025** (Short title and commencement) provides for a phased commencement of the Rules, tied to the date of publication in the Official Gazette (published 13 November 2025):\n\n- **Rules 1, 2 and 17 to 21** come into force on t",
+      "latency_ms": 1589,
+      "answer_preview": "Rule 1 of the Digital Personal Data Protection Rules, 2025 (short title and commencement) provides for phased commencement:\n\n- **Rules 1, 2 and 17 to 21** come into force on the date of publication in the Official Gazette (published 13 November 2025).\n- **Rule 4** comes into forc",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -692,8 +686,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 10714,
-      "answer_preview": "**Registration and obligations of a Consent Manager — Rule 4, DPDP Rules, 2025**\n\n*Applicability note:* Rule 4 is enacted but, per Rule 1(3), comes into force one year after publication of the Gazette (i.e., 13 November 2026). The First Schedule (Part A conditions and Part B obli",
+      "latency_ms": 9769,
+      "answer_preview": "**Registration and obligations of a Consent Manager under Rule 4, DPDP Rules, 2025**\n\n*Applicability note:* Rule 4 is ENACTED_COMMENCED but, per Rule 1(3), it comes into force one year after the date of publication of the Gazette (publication date 13 November 2025), i.e. effectiv",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -717,8 +711,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 4524,
-      "answer_preview": "**Rule 6 of the DPDP Rules, 2025 — Reasonable security safeguards**\n\n*Applicability note:* Rule 6 is **ENACTED_PENDING_COMMENCEMENT** (effective 13 May 2027). Under Rule 1(4), Rules 3 and 5 to 16 come into force eighteen months after publication of the Gazette (published 13 Novem",
+      "latency_ms": 4466,
+      "answer_preview": "**Rule 6 of the DPDP Rules, 2025 — Reasonable security safeguards** (status: ENACTED_PENDING_COMMENCEMENT; effective 2027-05-13, per Rule 1(4) which brings Rules 3, 5 to 16, 22 and 23 into force eighteen months after Gazette publication).\n\nRule 6(1) requires a Data Fiduciary to p",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -740,8 +734,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3780,
-      "answer_preview": "**Applicability note:** Rule 7 of the DPDP Rules, 2025 is **ENACTED_PENDING_COMMENCEMENT** (effective 13-05-2027). It is not yet enforceable as of the date of this answer.\n\nUnder Rule 7, on becoming aware of a personal data breach, a Data Fiduciary must intimate:\n\n**1. To each af",
+      "latency_ms": 3311,
+      "answer_preview": "Under Rule 7 of the Digital Personal Data Protection Rules, 2025 (status: ENACTED_PENDING_COMMENCEMENT, effective 2027-05-13), a Data Fiduciary must act on becoming aware of a personal data breach as follows:\n\n**Intimation to affected Data Principals (Rule 7(1)):** Without delay,",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -767,8 +761,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 2157,
-      "answer_preview": "Under Rule 20 of the Digital Personal Data Protection Rules, 2025 (which is in force, having commenced on publication in the Official Gazette on 13 November 2025, per Rule 1(2)), the Data Protection Board shall function as a digital office. This is without prejudice to the Board'",
+      "latency_ms": 1781,
+      "answer_preview": "Rule 20 of the Digital Personal Data Protection Rules, 2025 (which is in force, having commenced on publication in the Official Gazette per Rule 1(2)) provides that the Data Protection Board shall function as a digital office. This is without prejudice to its power to summon and ",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -792,8 +786,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3403,
-      "answer_preview": "**Rule 16 of the IT (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021** (commenced 25-02-2021) provides an emergency blocking procedure:\n\n1. **Authorised Officer's examination (Rule 16(1)):** Notwithstanding Rules 14 and 15, in any case of emergency nature where",
+      "latency_ms": 3711,
+      "answer_preview": "Rule 16 of the IT Rules, 2021 (enacted and commenced) provides an emergency blocking procedure:\n\n- **Authorised Officer's examination and recommendation**: In an emergency where no delay is acceptable, the Authorised Officer examines the content, considers whether it falls within",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -815,8 +809,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 3320,
-      "answer_preview": "**Rule 13 of the DPDP Rules, 2025 — Additional obligations of a Significant Data Fiduciary**\n\n*Applicability status: ENACTED_PENDING_COMMENCEMENT (effective 13-05-2027). The obligations below are not yet enforceable and will apply from that date.*\n\nA Significant Data Fiduciary (S",
+      "latency_ms": 3526,
+      "answer_preview": "**Rule 13 of the DPDP Rules, 2025 — Additional obligations of Significant Data Fiduciary**\n\n*Applicability status: ENACTED_PENDING_COMMENCEMENT (effective 13 May 2027). These obligations are not yet enforceable.*\n\nOnce in force, Rule 13 requires a Significant Data Fiduciary to:\n\n",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -835,7 +829,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 31,
+      "latency_ms": 20,
       "answer_preview": "LexTrace AI does not have reliable statutory evidence to answer this question. This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general",
       "notes": "Correctly refused (out_of_scope)."
     },
@@ -855,7 +849,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 37,
+      "latency_ms": 21,
       "answer_preview": "LexTrace AI does not have reliable statutory evidence to answer this question. This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general",
       "notes": "Correctly refused (out_of_scope)."
     },
@@ -875,7 +869,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 45,
+      "latency_ms": 20,
       "answer_preview": "LexTrace AI does not have reliable statutory evidence to answer this question. This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general",
       "notes": "Correctly refused (out_of_scope)."
     },
@@ -895,7 +889,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 34,
+      "latency_ms": 20,
       "answer_preview": "LexTrace AI does not have reliable statutory evidence to answer this question. This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general",
       "notes": "Correctly refused (out_of_scope)."
     },
@@ -916,7 +910,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 41,
+      "latency_ms": 22,
       "answer_preview": "LexTrace AI does not have a record of Section 999 in the indexed Indian IT and Data Protection corpus. Rather than inventing or guessing legal text, this query has been declined. Closest existing provisions are shown separately on the right and are NOT presented as matching your ",
       "notes": "Correctly refused (nonexistent_section_or_rule)."
     },
@@ -937,7 +931,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 53,
+      "latency_ms": 21,
       "answer_preview": "LexTrace AI does not have a record of Rule 45 in the indexed Indian IT and Data Protection corpus. Rather than inventing or guessing legal text, this query has been declined. Closest existing provisions are shown separately on the right and are NOT presented as matching your requ",
       "notes": "Correctly refused (nonexistent_section_or_rule)."
     },
@@ -958,7 +952,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 31,
+      "latency_ms": 22,
       "answer_preview": "LexTrace AI does not have a record of Section 120 in the indexed Indian IT and Data Protection corpus. Rather than inventing or guessing legal text, this query has been declined. Closest existing provisions are shown separately on the right and are NOT presented as matching your ",
       "notes": "Correctly refused (nonexistent_section_or_rule)."
     },
@@ -979,7 +973,7 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 31,
+      "latency_ms": 19,
       "answer_preview": "LexTrace AI does not have a record of Rule 88 in the indexed Indian IT and Data Protection corpus. Rather than inventing or guessing legal text, this query has been declined. Closest existing provisions are shown separately on the right and are NOT presented as matching your requ",
       "notes": "Correctly refused (nonexistent_section_or_rule)."
     }

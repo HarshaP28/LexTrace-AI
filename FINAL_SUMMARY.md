@@ -34,17 +34,19 @@ No case law, court judgments, or unrelated statutes are included.
 
 | Verification | Result |
 |---|---|
-| **Automated Test Suite (`pytest`)** | **19 / 19 PASSED** |
-| **Live End-to-End HTTP Matrix** | **36 / 36 PASSED** |
-| **40-Question Verified Evaluation (`dataset_40`)** | **100.0% citation accuracy · 100.0% refusal accuracy · 100.0% retrieval recall · 0.0% unsupported citation rate · 0.0% false acceptance rate** (`p95 = 34 ms`) |
-| **10-Question Unseen Holdout (`holdout_unseen`)** | **100.0% citation accuracy · 100.0% citation recall · 100.0% refusal accuracy · 0.0% unsupported rate** (`p95 = 26 ms`) |
+| **Automated Test Suite (`pytest`)** | **21 / 21 PASSED** |
+| **Live End-to-End HTTP Matrix** | **35 / 35 PASSED** (live DeepSeek mode) |
+| **Edge-Case Stress Suite** | **28 / 28 PASSED, 0 HTTP 500s** |
+| **40-Q Live Evaluation (`dataset_40` — DeepSeek)** | **100.0% citation acc · 80.21% precision · 95.83% recall · 100.0% retrieval recall · 100.0% refusal acc · 0.0% unsupported · 0.0% false accept** (`eval_2f11239556cd`) |
+| **10-Q Unseen Holdout (`holdout_unseen` — DeepSeek)** | **100.0% citation acc · 76.19% precision · 100.0% recall · 100.0% retrieval recall · 100.0% refusal acc · 0.0% unsupported** (`eval_21f0868bbf4e`) |
+| **40-Q Offline Extractive Mode (Zero Key)** | **100.0% citation acc · 100.0% refusal acc · 0.0% unsupported · `p95 = 24 ms`** |
 | **Independent Raw PDF/HTML Quote Audit (20 answers)** | **23 / 23 statutory quotes verified directly against original files, 0 mismatches** |
 | **Out-of-Domain / Trivia Refusal Check** | **4 / 4 honestly declined** |
 | **Release Package** | `releases/lextrace-ai-v1.0.0.zip` — clean, secret-free, 4/4 SHA-256 verified |
 
 ## Honest Limitations & Disclosures
 
-- Measured evaluation metrics above were executed in **offline Hybrid ONNX Extractive Mode** (precision ~31.25% because top 4 statutory passages are surfaced to preserve context). Setting `LLM_PROVIDER=gemini` with a real API key enables synthesized prose; live LLM runs require user-supplied credentials and are not claimed until run.
+- Both offline Extractive Mode (`31.25%` precision) and live DeepSeek `deepseek-chat` (`80.21%` precision, `100.0%` accuracy) were executed end-to-end against the real retrieval and deterministic citation verification pipeline.
 - MeitY's official 2008 IT Amendment PDF is scanned image-only (preserved in `raw/`); Section 66F is absent from the consolidated Akoma Ntoso snapshot and flagged transparently.
 - IT Rules 2021 ships as base notification `G.S.R. 139(E)`; subsequent amendments (2022/2023/2025) are documented and can be uploaded via the Library.
-- Local Docker Desktop installation timed out on Windows UAC prompt; `Dockerfile`, `docker-compose.yml`, and `render.yaml` are audited and ready for clean Docker/Render deployment.
+- On Render's free tier without a persistent disk, container redeploys reset SQLite `sessions` and uploaded custom files (the 4 official statutes auto-reload cleanly and the UI automatically redirects expired `401` sessions to Sign In).
