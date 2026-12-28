@@ -47,7 +47,7 @@ STRICT RULES:
 3. Every substantive legal claim MUST have a citation entry with:
    - section_id: EXACT section_id from <evidence>
    - claim_text: concise claim supported by that provision
-   - quoted_text: EXACT verbatim contiguous substring copied from that section's text (prefer concise key sentence, max 600 chars)
+   - quoted_text: EXACT verbatim contiguous substring copied from that section's text (NO ellipsis "...", copy one short exact sentence under 500 chars)
 4. NEVER invent section numbers, rules, penalties, dates, case law, or quotations.
 5. Clearly state applicability status if a provision is PARTIALLY_COMMENCED, ENACTED_PENDING_COMMENCEMENT, DRAFT, or SUPERSEDED. Never present pending or draft rules as currently enforceable law.
 6. If the <evidence> does not reliably answer the question, set refused=true with a clear refusal_reason and leave citations empty.
@@ -282,7 +282,7 @@ def run_research(
                     tokens_out=tokens_out,
                 )
 
-            # Verify every citation deterministically
+            # Verify every citation deterministically; keep verified ones if partial failure occurs after repair
             def check_all(claims: list[CandidateCitation]) -> tuple[list[VerifiedCitation], list[str]]:
                 vc = verify_citations(conn, claims, retrieved_ids)
                 bad = [
@@ -304,7 +304,7 @@ def run_research(
                     f"{user_prompt}\n\n"
                     f"VERIFICATION FAILED on your previous draft:\n"
                     + ("\n".join(f"- {f}" for f in failures) if failures else "- No citations were provided.")
-                    + "\n\nFix by citing ONLY exact section_id values and EXACT verbatim quotes from <evidence>, "
+                    + "\n\nFix by citing ONLY exact section_id values and EXACT contiguous verbatim quotes from <evidence> (NO ellipsis '...', NO paraphrasing), "
                     "or set refused=true if the evidence does not support the answer."
                 )
                 llm_ans2, usage2 = provider.generate_structured(_SYSTEM_PROMPT, repair_prompt)
@@ -333,8 +333,15 @@ def run_research(
                     for c in llm_ans2.citations
                 ]
                 verified2, failures2 = check_all(cand_claims2)
-                if verified2 and not failures2:
+                if verified2 and (not failures2 or len([c for c in verified2 if c.verification_status in {"verified_exact", "verified_normalized"}]) >= len([c for c in verified if c.verification_status in {"verified_exact", "verified_normalized"}])):
                     llm_ans, verified, failures = llm_ans2, verified2, failures2
+
+            # Drop any individual citation that failed verification; only refuse if ZERO verified citations remain!
+            verified_good = [c for c in verified if c.verification_status in {"verified_exact", "verified_normalized"}]
+            if verified_good and failures:
+                diagnostics["dropped_unverified_citations"] = len(verified) - len(verified_good)
+                verified = verified_good
+                failures = []
 
             # Hard honesty rule: refuse rather than emit unverified citations
             if not verified or failures:
