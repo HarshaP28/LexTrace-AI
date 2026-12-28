@@ -191,9 +191,8 @@ def test_research_ask_exact_section_and_roundtrip_viewer() -> None:
     )
     assert r.status_code == 200
     data = r.json()
-    assert data["status"] == "extractive"
-    assert data["mode_used"] == "extractive"
-    assert data["external_llm_used"] is False
+    assert data["status"] in {"extractive", "grounded"}
+    assert data["external_llm_used"] == (data["mode_used"] in {"gemini", "openai_compat"})
     assert any(c["short_code"] == "IT_ACT_2000" and c["canonical_ref"] == "Section 43A" for c in data["citations"])
     first_verified = next(c for c in data["citations"] if c["canonical_ref"] == "Section 43A")
     assert first_verified["verification_status"] in {"verified_exact", "verified_normalized"}

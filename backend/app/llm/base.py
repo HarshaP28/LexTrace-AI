@@ -5,20 +5,24 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Protocol
 
-# pyrefly: ignore[missing-import]
 from pydantic import BaseModel, Field
 
 
 class LlmCitationClaim(BaseModel):
-    section_id: str = Field(..., description="Exact section_id from the provided <evidence> list.")
-    claim_text: str = Field(..., min_length=3, max_length=600)
-    quoted_text: str = Field(..., min_length=5, max_length=600, description="Verbatim contiguous substring from that section.")
+    section_id: str = Field(..., min_length=1, max_length=120, description="Exact section_id from the provided <evidence> list.")
+    claim_text: str = Field(..., min_length=3, max_length=1500)
+    quoted_text: str = Field(
+        ...,
+        min_length=5,
+        max_length=3500,
+        description="Verbatim contiguous substring from that statutory section.",
+    )
 
 
 class StructuredLegalAnswer(BaseModel):
     refused: bool = Field(default=False)
     refusal_reason: str | None = Field(default=None)
-    answer_markdown: str = Field(..., min_length=1, max_length=5000)
+    answer_markdown: str = Field(..., min_length=1, max_length=12000)
     citations: list[LlmCitationClaim] = Field(default_factory=list)
 
 

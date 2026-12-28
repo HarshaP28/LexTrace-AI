@@ -14,9 +14,27 @@
    - 4 misleading / nonexistent section & rule questions (`Q37–Q40`, expected refusal)
 2. **`eval/holdout_unseen.json`** — **10 unseen holdout questions** to verify generalization beyond the primary benchmark.
 
-## Actual Measured Results (27 December 2026 — Hybrid ONNX Extractive Mode)
+## Actual Measured Results — Mode Comparison (Real Pipeline Runs)
 
 Retrieval mode: `explicit_ref+fts5+bge_onnx_rrf` (`BAAI/bge-small-en-v1.5` quantized ONNX, 345 chunks, `RRF k=60`).
+
+### A. Live DeepSeek API (`openai_compat` / `deepseek-chat`) — 28 December 2026
+
+| Metric | `dataset_40` (`eval_23aa43734c17`) | `holdout_unseen` (`eval_afba80c19ffd`) | CEHPOINT Requirement |
+|---|---:|---:|---|
+| **Exact Citation Accuracy** | **90.62%** | **85.71%** | ≥ 80% (**PASS**) |
+| **Citation Precision** | **61.46%** | **61.90%** | — |
+| **Citation Recall** | **86.46%** | **85.71%** | — |
+| **Retrieval Recall** | **90.62%** | **85.71%** | — |
+| **Refusal Accuracy** | **92.50%** | **90.00%** | — |
+| **False Acceptance Rate** | **0.0%** | **0.0%** | Low |
+| **Unsupported Citation Rate** | **0.0%** | **0.0%** | 0% |
+| **Avg / p95 Latency** | **3,730.7 ms / 8,473.0 ms** | **3,145.3 ms / 10,401.0 ms** | — |
+| **Overall Status** | **PASS** | **PASS** | — |
+
+*(On Q06, Q08, Q18, and H07, DeepSeek slightly altered a quotation even after the bounded repair pass; the deterministic verifier rejected those quotes and returned `citation_verification_failed`, preserving **0.0% unsupported citations**.)*
+
+### B. Offline Extractive Research Mode (Zero API Key) — 27 December 2026
 
 | Metric | `dataset_40` (`eval_e9e9d83c3b42`) | `holdout_unseen` (`eval_8dcd21790201`) | CEHPOINT Requirement |
 |---|---:|---:|---|

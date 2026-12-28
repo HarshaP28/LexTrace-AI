@@ -11,15 +11,25 @@ import time
 from typing import Any
 
 import httpx
+from pydantic import ValidationError
 
 from app.core.config import Settings
 from app.core.errors import LexTraceError
 from app.llm.base import LlmUsage, StructuredLegalAnswer
 
 
+def _is_usable_key(key: str) -> bool:
+    cleaned = key.strip()
+    if not cleaned:
+        return False
+    upper = cleaned.upper()
+    if upper.startswith(("PASTE_", "YOUR_", "CHANGE_", "<")):
+        return False
+    return True
+
+
 def _extract_json_object(raw: str) -> dict[str, Any]:
     text = raw.strip()
-    # Strip markdown code fences if present
     text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.I)
     text = re.sub(r"\s*```$", "", text)
     try:
@@ -31,7 +41,31 @@ def _extract_json_object(raw: str) -> dict[str, Any]:
     m = re.search(r"\{.*\}", text, flags=re.S)
     if not m:
         raise LexTraceError("LLM returned non-JSON response.", status_code=502, code="llm_invalid_json")
-    return json.loads(m.group(0))
+    try:
+        obj = json.loads(m.group(0))
+    except json.JSONDecodeError as exc:
+        raise LexTraceError(
+            f"LLM returned malformed JSON ({exc.msg}).",
+            status_code=502,
+            code="llm_invalid_json",
+        ) from exc
+    if not isinstance(obj, dict):
+        raise LexTraceError("LLM JSON root must be an object.", status_code=502, code="llm_invalid_json")
+    return obj
+
+
+def _parse_structured_answer(raw_text: str) -> StructuredLegalAnswer:
+    data = _extract_json_object(raw_text)
+    try:
+        return StructuredLegalAnswer.model_validate(data)
+    except ValidationError as exc:
+        first = exc.errors()[0] if exc.errors() else {"loc": ("unknown",), "msg": "invalid schema"}
+        loc = ".".join(str(p) for p in first.get("loc", ()))
+        raise LexTraceError(
+            f"LLM structured output failed validation at '{loc}': {first.get('msg')}.",
+            status_code=502,
+            code="llm_invalid_schema",
+        ) from exc
 
 
 def _post_with_retries(
@@ -49,6 +83,18 @@ def _post_with_retries(
             if resp.status_code in {429, 502, 503, 504} and attempt < max_retries:
                 time.sleep(0.8 * (2**attempt))
                 continue
+            if resp.status_code == 401:
+                raise LexTraceError(
+                    "Model API rejected authentication (HTTP 401). Check your API key.",
+                    status_code=502,
+                    code="llm_auth_error",
+                )
+            if resp.status_code == 402:
+                raise LexTraceError(
+                    "Model API reported insufficient balance/quota (HTTP 402).",
+                    status_code=502,
+                    code="llm_quota_error",
+                )
             if resp.status_code >= 400:
                 raise LexTraceError(
                     f"Model endpoint returned HTTP {resp.status_code}.",
@@ -87,14 +133,14 @@ class GeminiProvider:
         self.max_retries = max_retries
 
     def is_available(self) -> tuple[bool, str]:
-        if not self.api_key:
+        if not _is_usable_key(self.api_key):
             return False, "GEMINI_API_KEY is not configured."
         return True, f"Configured ({self.model_name}, external Gemini API)"
 
     def generate_structured(
         self, system_prompt: str, user_prompt: str
     ) -> tuple[StructuredLegalAnswer, LlmUsage]:
-        if not self.api_key:
+        if not _is_usable_key(self.api_key):
             raise LexTraceError("GEMINI_API_KEY is missing.", status_code=503, code="llm_unconfigured")
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -116,7 +162,7 @@ class GeminiProvider:
         raw_text = "".join(
             part.get("text", "") for part in candidates[0].get("content", {}).get("parts", [])
         )
-        parsed = StructuredLegalAnswer.model_validate(_extract_json_object(raw_text))
+        parsed = _parse_structured_answer(raw_text)
         meta = data.get("usageMetadata") or {}
         usage = LlmUsage(
             provider=self.name,
@@ -142,14 +188,14 @@ class OpenAICompatProvider:
         self.max_retries = max_retries
 
     def is_available(self) -> tuple[bool, str]:
-        if not (self.base_url and self.api_key and self.model_name):
+        if not (self.base_url and _is_usable_key(self.api_key) and self.model_name):
             return False, "OPENAI_COMPAT_BASE_URL, API_KEY, and MODEL must all be set."
         return True, f"Configured ({self.model_name}, external OpenAI-compatible)"
 
     def generate_structured(
         self, system_prompt: str, user_prompt: str
     ) -> tuple[StructuredLegalAnswer, LlmUsage]:
-        if not (self.base_url and self.api_key and self.model_name):
+        if not (self.base_url and _is_usable_key(self.api_key) and self.model_name):
             raise LexTraceError("OpenAI-compatible endpoint incomplete.", status_code=503, code="llm_unconfigured")
         url = f"{self.base_url}/chat/completions"
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}"}
@@ -167,7 +213,7 @@ class OpenAICompatProvider:
         if not choices:
             raise LexTraceError("Model returned no choices.", status_code=502, code="llm_empty")
         raw_text = choices[0].get("message", {}).get("content", "")
-        parsed = StructuredLegalAnswer.model_validate(_extract_json_object(raw_text))
+        parsed = _parse_structured_answer(raw_text)
         u = data.get("usage") or {}
         usage = LlmUsage(
             provider=self.name,
@@ -215,7 +261,7 @@ class OllamaProvider:
         }
         data = _post_with_retries(url, {"Content-Type": "application/json"}, payload, self.timeout_s, self.max_retries)
         raw_text = data.get("message", {}).get("content", "")
-        parsed = StructuredLegalAnswer.model_validate(_extract_json_object(raw_text))
+        parsed = _parse_structured_answer(raw_text)
         usage = LlmUsage(
             provider=self.name,
             model_name=self.model_name,
@@ -227,7 +273,7 @@ class OllamaProvider:
 
 
 def build_llm_provider(settings: Settings) -> GeminiProvider | OpenAICompatProvider | OllamaProvider | None:
-    if settings.llm_provider == "gemini" and settings.gemini_api_key:
+    if settings.llm_provider == "gemini" and _is_usable_key(settings.gemini_api_key):
         return GeminiProvider(
             api_key=settings.gemini_api_key,
             model=settings.gemini_model,
@@ -237,7 +283,7 @@ def build_llm_provider(settings: Settings) -> GeminiProvider | OpenAICompatProvi
     if (
         settings.llm_provider == "openai_compat"
         and settings.openai_compat_base_url
-        and settings.openai_compat_api_key
+        and _is_usable_key(settings.openai_compat_api_key)
         and settings.openai_compat_model
     ):
         return OpenAICompatProvider(

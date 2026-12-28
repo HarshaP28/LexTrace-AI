@@ -59,6 +59,13 @@ export function EvaluationView() {
   const [activeRun, setActiveRun] = useState<EvalRun | null>(null)
   const [results, setResults] = useState<EvalResultRow[]>([])
   const [running, setRunning] = useState(false)
+  const [progress, setProgress] = useState<{
+    dataset: string
+    completed: number
+    total: number
+    currentQ: string | null
+    elapsed: number
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   async function loadRuns() {
@@ -86,17 +93,48 @@ export function EvaluationView() {
   async function triggerRun(dataset: 'dataset_40' | 'holdout_unseen') {
     setRunning(true)
     setError(null)
+    setProgress({ dataset, completed: 0, total: dataset === 'dataset_40' ? 40 : 10, currentQ: null, elapsed: 0 })
     try {
-      const res = await apiFetch<EvalRun & { results: EvalResultRow[] }>(`/api/eval/run?dataset=${dataset}`, {
+      const started = await apiFetch<{ job_id: string; total: number }>(`/api/eval/start?dataset=${dataset}`, {
         method: 'POST',
       })
-      setActiveRun(res)
-      setResults(res.results)
-      await loadRuns()
+      const deadline = Date.now() + 8 * 60 * 1000 // 8 min max safety poll cap
+      while (Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        const job = await apiFetch<{
+          status: 'running' | 'completed' | 'failed'
+          completed: number
+          total: number
+          current_question_id: string | null
+          elapsed_seconds: number
+          error: string | null
+          result: (EvalRun & { results: EvalResultRow[] }) | null
+        }>(`/api/eval/jobs/${started.job_id}`)
+
+        setProgress({
+          dataset,
+          completed: job.completed,
+          total: job.total,
+          currentQ: job.current_question_id,
+          elapsed: job.elapsed_seconds,
+        })
+
+        if (job.status === 'completed' && job.result) {
+          setActiveRun(job.result)
+          setResults(job.result.results)
+          await loadRuns()
+          return
+        }
+        if (job.status === 'failed') {
+          throw new Error(job.error || 'Evaluation job failed.')
+        }
+      }
+      throw new Error('Evaluation timed out waiting for completion.')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Evaluation failed.')
     } finally {
       setRunning(false)
+      setProgress(null)
     }
   }
 
@@ -151,6 +189,31 @@ export function EvaluationView() {
           </button>
         </div>
       </div>
+
+      {running && progress && (
+        <div className="bg-white rounded-2xl border border-navy-200 card-elevated p-5 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="inline-flex items-center gap-2 font-semibold text-navy-950">
+              <Loader2 className="w-4 h-4 animate-spin text-brass-600" />
+              Running live {progress.dataset === 'dataset_40' ? '40-Question Benchmark' : '10-Question Holdout'}…
+            </span>
+            <span className="font-mono text-slate-600">
+              {progress.completed}/{progress.total}
+              {progress.currentQ ? ` · last: ${progress.currentQ}` : ''}
+              {` · ${progress.elapsed.toFixed(1)}s`}
+            </span>
+          </div>
+          <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-navy-900 to-brass-500 transition-all duration-300"
+              style={{ width: `${progress.total ? Math.max(4, (progress.completed / progress.total) * 100) : 4}%` }}
+            />
+          </div>
+          <p className="text-[11px] text-slate-500">
+            Running in background so proxy timeouts never interrupt evaluation. Every question executes the real retrieval and citation verification pipeline.
+          </p>
+        </div>
+      )}
 
       {error && (
         <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">{error}</div>

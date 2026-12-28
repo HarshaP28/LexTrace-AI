@@ -284,3 +284,57 @@ def test_system_status_redacts_secrets_and_logs_exist() -> None:
     assert len(runs.json()["runs"]) >= 1
     assert runs.json()["runs"][0]["passed"] is True
     assert csrf
+
+
+def test_long_quote_schema_and_invalid_json_wrapped_cleanly() -> None:
+    from app.llm.providers import _is_usable_key, _parse_structured_answer
+    import json
+
+    assert _is_usable_key("PASTE_YOUR_DEEPSEEK_API_KEY_HERE") is False
+    assert _is_usable_key("") is False
+    assert _is_usable_key("sk-real-key-value") is True
+
+    # Verbatim statutory quote > 600 chars must validate (previous root cause of HTTP 500!)
+    long_quote = "Whoever publishes or transmits material containing sexually explicit act " * 14  # >1000 chars
+    raw = json.dumps({
+        "refused": False,
+        "refusal_reason": None,
+        "answer_markdown": "Valid long legal summary.",
+        "citations": [{"section_id": "sec_123", "claim_text": "Claim", "quoted_text": long_quote}],
+    })
+    parsed = _parse_structured_answer(raw)
+    assert len(parsed.citations[0].quoted_text) > 600
+
+    # Malformed JSON must raise LexTraceError (502), never raw JSONDecodeError (500)
+    with pytest.raises(LexTraceError) as exc1:
+        _parse_structured_answer("{not valid json")
+    assert exc1.value.code == "llm_invalid_json"
+
+    # Schema failure (missing answer_markdown) must raise LexTraceError (502), never raw ValidationError (500)
+    with pytest.raises(LexTraceError) as exc2:
+        _parse_structured_answer(json.dumps({"refused": False, "citations": []}))
+    assert exc2.value.code == "llm_invalid_schema"
+
+
+def test_async_eval_job_endpoint_polls_and_validates() -> None:
+    c = TestClient(app)
+    _, csrf = _register_and_login(c, "evaljob")
+    bad = c.post("/api/eval/start?dataset=nope", headers={"X-CSRF-Token": csrf})
+    assert bad.status_code == 404
+    missing = c.get("/api/eval/jobs/job_missing")
+    assert missing.status_code == 404
+    # Patch build_llm_provider to None so test stays fast & deterministic offline
+    with patch("app.agents.orchestrator.build_llm_provider", return_value=None):
+        st = c.post("/api/eval/start?dataset=holdout_unseen", headers={"X-CSRF-Token": csrf})
+        assert st.status_code == 202, st.text
+        job_id = st.json()["job_id"]
+        import time
+        for _ in range(40):
+            poll = c.get(f"/api/eval/jobs/{job_id}")
+            assert poll.status_code == 200
+            if poll.json()["status"] in {"completed", "failed"}:
+                assert poll.json()["status"] == "completed"
+                assert poll.json()["result"]["passed"] is True
+                return
+            time.sleep(0.2)
+        pytest.fail("Background eval job did not finish in time.")

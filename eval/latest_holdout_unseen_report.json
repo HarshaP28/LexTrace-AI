@@ -1,20 +1,20 @@
 {
-  "run_id": "eval_1698bdb95e21",
+  "run_id": "eval_afba80c19ffd",
   "dataset_name": "holdout_unseen",
-  "mode_used": "extractive",
-  "model_name": null,
+  "mode_used": "openai_compat",
+  "model_name": "deepseek-chat",
   "total_questions": 10,
-  "citation_accuracy": 100.0,
-  "citation_precision": 28.57,
-  "citation_recall": 100.0,
-  "retrieval_recall": 100.0,
-  "refusal_accuracy": 100.0,
+  "citation_accuracy": 85.71,
+  "citation_precision": 61.9,
+  "citation_recall": 85.71,
+  "retrieval_recall": 85.71,
+  "refusal_accuracy": 90.0,
   "false_acceptance_rate": 0.0,
   "unsupported_citation_rate": 0.0,
-  "avg_latency_ms": 15.1,
-  "p95_latency_ms": 19.0,
+  "avg_latency_ms": 3145.3,
+  "p95_latency_ms": 10401.0,
   "passed": true,
-  "created_at": "2026-12-27T07:43:06.467594+00:00",
+  "created_at": "2026-12-28T05:14:13.503798+00:00",
   "results": [
     {
       "question_id": "H01",
@@ -25,24 +25,18 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "IT_ACT_2000:Section 66A",
-        "IT_ACT_2000:Section 66B",
-        "IT_ACT_2000:Section 66C",
         "IT_ACT_2000:Section 66E"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "IT_ACT_2000:Section 66A",
-        "IT_ACT_2000:Section 66B",
-        "IT_ACT_2000:Section 66C",
         "IT_ACT_2000:Section 66E"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 15,
-      "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Information Technology Act, 2000, Secti",
+      "latency_ms": 4721,
+      "answer_preview": "**Section 66E of the Information Technology Act, 2000** (status: enacted and commenced) is titled \"Punishment for violation of privacy.\" It punishes anyone who, intentionally or knowingly, captures, publishes, or transmits the image of a private area of any person without that pe",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -58,21 +52,21 @@
         "IT_ACT_2000:Section 67",
         "IT_ACT_2000:Section 67A",
         "IT_ACT_2000:Section 67B",
-        "IT_RULES_2021:Rule 4"
+        "IT_RULES_2021:Rule 3"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
         "IT_ACT_2000:Section 67",
         "IT_ACT_2000:Section 67A",
         "IT_ACT_2000:Section 67B",
-        "IT_RULES_2021:Rule 4"
+        "IT_RULES_2021:Rule 3"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 11,
-      "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Information Technology Act, 2000, Secti",
+      "latency_ms": 5651,
+      "answer_preview": "Under the Information Technology Act, 2000 (all provisions below are enacted and commenced):\n\n- **Section 67A** — Publishing or transmitting, or causing to be published or transmitted, in electronic form any material containing a sexually explicit act or conduct is punishable on ",
       "notes": "Matched 2/2 expected citation(s)."
     },
     {
@@ -84,24 +78,18 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "DPDP_RULES_2025:Rule 13",
-        "DPDP_RULES_2025:Rule 23",
-        "DPDP_RULES_2025:Rule 3",
-        "DPDP_RULES_2025:Rule 7"
+        "DPDP_RULES_2025:Rule 3"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "DPDP_RULES_2025:Rule 13",
-        "DPDP_RULES_2025:Rule 23",
-        "DPDP_RULES_2025:Rule 3",
-        "DPDP_RULES_2025:Rule 7"
+        "DPDP_RULES_2025:Rule 3"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 16,
-      "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Digital Personal Data Protection Rules,",
+      "latency_ms": 3310,
+      "answer_preview": "**Rule 3 of the DPDP Rules, 2025 — Notice by Data Fiduciary to Data Principal**\n\n*Applicability note: Rule 3 is ENACTED_PENDING_COMMENCEMENT (effective 2027-05-13) and is therefore not yet enforceable.*\n\nUnder Rule 3, the notice given by a Data Fiduciary to a Data Principal must:",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -113,14 +101,12 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "DPDP_RULES_2025:Preamble",
         "DPDP_RULES_2025:Rule 1",
         "DPDP_RULES_2025:Rule 13",
         "DPDP_RULES_2025:Rule 15"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "DPDP_RULES_2025:Preamble",
         "DPDP_RULES_2025:Rule 1",
         "DPDP_RULES_2025:Rule 13",
         "DPDP_RULES_2025:Rule 15"
@@ -129,8 +115,8 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 18,
-      "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Digital Personal Data Protection Rules,",
+      "latency_ms": 2651,
+      "answer_preview": "**Rule 15 of the Digital Personal Data Protection Rules, 2025** (Transfer of personal data outside the territory of India) permits a Data Fiduciary to transfer personal data processed under the Act outside India, but subject to a restriction: the Data Fiduciary must meet such req",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -142,24 +128,18 @@
       ],
       "expected_refusal": false,
       "actual_refs": [
-        "DPDP_ACT_2023:Preamble",
-        "DPDP_ACT_2023:Section 1",
-        "DPDP_ACT_2023:Section 13",
-        "DPDP_ACT_2023:Section 17"
+        "DPDP_ACT_2023:Section 13"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
-        "DPDP_ACT_2023:Preamble",
-        "DPDP_ACT_2023:Section 1",
-        "DPDP_ACT_2023:Section 13",
-        "DPDP_ACT_2023:Section 17"
+        "DPDP_ACT_2023:Section 13"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 16,
-      "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Digital Personal Data Protection Act, 2",
+      "latency_ms": 2311,
+      "answer_preview": "**Section 13 of the Digital Personal Data Protection Act, 2023** (status: PARTIALLY_COMMENCED; effective on a phased basis per Section 1(2) and the DPDP Rules, 2025) grants the Data Principal a right to grievance redressal as follows:\n\n- **Right to readily available means of grie",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -172,23 +152,19 @@
       "expected_refusal": false,
       "actual_refs": [
         "DPDP_ACT_2023:Section 2",
-        "DPDP_ACT_2023:Section 27",
-        "DPDP_ACT_2023:Section 28",
         "DPDP_ACT_2023:Section 31"
       ],
       "actual_refusal": false,
       "retrieved_refs": [
         "DPDP_ACT_2023:Section 2",
-        "DPDP_ACT_2023:Section 27",
-        "DPDP_ACT_2023:Section 28",
         "DPDP_ACT_2023:Section 31"
       ],
       "citation_hit": 1,
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 13,
-      "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Digital Personal Data Protection Act, 2",
+      "latency_ms": 2309,
+      "answer_preview": "Yes — under Section 31 of the Digital Personal Data Protection Act, 2023, if the Data Protection Board is of the opinion that a complaint may be resolved by mediation, it may direct the parties to attempt resolution through mediation by a mediator mutually agreed upon by the part",
       "notes": "Matched 1/1 expected citation(s)."
     },
     {
@@ -199,26 +175,16 @@
         "IT_RULES_2021:Rule 14"
       ],
       "expected_refusal": false,
-      "actual_refs": [
-        "IT_RULES_2021:Rule 1",
-        "IT_RULES_2021:Rule 13",
-        "IT_RULES_2021:Rule 14",
-        "IT_RULES_2021:Rule 2"
-      ],
-      "actual_refusal": false,
-      "retrieved_refs": [
-        "IT_RULES_2021:Rule 1",
-        "IT_RULES_2021:Rule 13",
-        "IT_RULES_2021:Rule 14",
-        "IT_RULES_2021:Rule 2"
-      ],
-      "citation_hit": 1,
-      "retrieval_hit": 1,
-      "refusal_match": 1,
+      "actual_refs": [],
+      "actual_refusal": true,
+      "retrieved_refs": [],
+      "citation_hit": 0,
+      "retrieval_hit": 0,
+      "refusal_match": 0,
       "unsupported_count": 0,
-      "latency_ms": 16,
-      "answer_preview": "Offline Extractive Research Mode (deterministic — no external LLM configured). Below are the matching statutory provisions retrieved directly from the authoritative local corpus, each paired with a verbatim, database-verified quotation.\n\n1. Information Technology (Intermediary Gu",
-      "notes": "Matched 1/1 expected citation(s)."
+      "latency_ms": 10401,
+      "answer_preview": "The available legal documents do not provide sufficient verified evidence to answer this question reliably. Automated citation verification rejected unsupported claims or quotes.",
+      "notes": "Unexpected refusal (citation_verification_failed)."
     },
     {
       "question_id": "H08",
@@ -236,9 +202,9 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 12,
+      "latency_ms": 55,
       "answer_preview": "LexTrace AI does not have reliable statutory evidence to answer this question. This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general",
-      "notes": "Correctly refused."
+      "notes": "Correctly refused (out_of_scope)."
     },
     {
       "question_id": "H09",
@@ -257,9 +223,9 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 15,
+      "latency_ms": 23,
       "answer_preview": "LexTrace AI does not have a record of Section 777 in the indexed Indian IT and Data Protection corpus. Rather than inventing or guessing legal text, this query has been declined. Closest existing provisions are shown separately on the right and are NOT presented as matching your ",
-      "notes": "Correctly refused."
+      "notes": "Correctly refused (nonexistent_section_or_rule)."
     },
     {
       "question_id": "H10",
@@ -277,9 +243,9 @@
       "retrieval_hit": 1,
       "refusal_match": 1,
       "unsupported_count": 0,
-      "latency_ms": 19,
+      "latency_ms": 21,
       "answer_preview": "LexTrace AI does not have reliable statutory evidence to answer this question. This workspace covers only enacted Indian IT and Data Protection statutes and rules — it excludes case law, court judgments, foreign laws (such as GDPR, HIPAA, or CCPA), unrelated statutes, and general",
-      "notes": "Correctly refused."
+      "notes": "Correctly refused (out_of_scope)."
     }
   ]
 }

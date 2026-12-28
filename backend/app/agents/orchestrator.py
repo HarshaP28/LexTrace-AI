@@ -47,7 +47,7 @@ STRICT RULES:
 3. Every substantive legal claim MUST have a citation entry with:
    - section_id: EXACT section_id from <evidence>
    - claim_text: concise claim supported by that provision
-   - quoted_text: EXACT verbatim contiguous substring copied from that section's text
+   - quoted_text: EXACT verbatim contiguous substring copied from that section's text (prefer concise key sentence, max 600 chars)
 4. NEVER invent section numbers, rules, penalties, dates, case law, or quotations.
 5. Clearly state applicability status if a provision is PARTIALLY_COMMENCED, ENACTED_PENDING_COMMENCEMENT, DRAFT, or SUPERSEDED. Never present pending or draft rules as currently enforceable law.
 6. If the <evidence> does not reliably answer the question, set refused=true with a clear refusal_reason and leave citations empty.

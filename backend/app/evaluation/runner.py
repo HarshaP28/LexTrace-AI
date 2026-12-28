@@ -1,17 +1,28 @@
-"""Live Evaluation Runner & Honest Metric Computation (no hardcoded scores, no question-ID shortcuts)."""
+"""Live Evaluation Runner & Honest Metric Computation (no hardcoded scores, no question-ID shortcuts).
+
+Supports live progress callbacks and per-question fault isolation so a transient LLM error
+never crashes an entire 40-question benchmark run.
+"""
 
 from __future__ import annotations
 
 import json
+import logging
 import math
 import sqlite3
+import time
 import uuid
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from app.agents.orchestrator import run_research
 from app.core.config import Settings
+
+logger = logging.getLogger("lextrace.eval")
+
+ProgressCallback = Callable[[int, int, str, float], None]
 
 
 def _norm_ref(short_code: str, canonical_ref: str) -> str:
@@ -31,13 +42,16 @@ def run_evaluation(
     settings: Settings,
     dataset_path: Path,
     dataset_name: str = "dataset_40",
+    progress_cb: ProgressCallback | None = None,
 ) -> dict[str, Any]:
     """Execute the REAL research pipeline against every question and persist measured metrics."""
     payload = json.loads(dataset_path.read_text(encoding="utf-8"))
     questions: list[dict[str, Any]] = payload["questions"]
+    total_q = len(questions)
 
     run_id = f"eval_{uuid.uuid4().hex[:12]}"
     now = datetime.now(timezone.utc).isoformat()
+    t_run_start = time.perf_counter()
 
     total_answerable = 0
     total_refusal_expected = 0
@@ -51,10 +65,11 @@ def run_evaluation(
     recall_scores: list[float] = []
     latencies: list[int] = []
     per_question: list[dict[str, Any]] = []
-    mode_used = settings.llm_provider
+    mode_counts: dict[str, int] = {}
+    fallback_count = 0
     model_name: str | None = None
 
-    for q in questions:
+    for idx, q in enumerate(questions, start=1):
         qid = q["id"]
         qtext = q["question"]
         category = q["category"]
@@ -63,28 +78,51 @@ def run_evaluation(
         expected_refusal = bool(q.get("expected_refusal", False))
 
         req_id = f"evalreq_{uuid.uuid4().hex[:10]}"
-        outcome = run_research(
-            conn=conn,
-            settings=settings,
-            question=qtext,
-            request_id=req_id,
-            top_k=settings.retrieval_top_k,
-        )
-        mode_used = outcome.mode_used
-        model_name = outcome.model_name
-        latencies.append(outcome.latency_ms)
+        t_q = time.perf_counter()
+        try:
+            outcome = run_research(
+                conn=conn,
+                settings=settings,
+                question=qtext,
+                request_id=req_id,
+                top_k=settings.retrieval_top_k,
+            )
+            mode_counts[outcome.mode_used] = mode_counts.get(outcome.mode_used, 0) + 1
+            if outcome.model_name:
+                model_name = outcome.model_name
+            if outcome.retrieval_diagnostics.get("llm_fallback_reason"):
+                fallback_count += 1
 
-        actual_refusal = outcome.status == "refused"
-        endorsed = [c for c in outcome.citations if c.is_endorsed]
-        actual_refs_set = {_norm_ref(c.short_code, c.canonical_ref) for c in endorsed}
-        actual_refs_display = sorted({f"{c.short_code}:{c.canonical_ref}" for c in endorsed})
+            latency_ms = outcome.latency_ms
+            actual_refusal = outcome.status == "refused"
+            endorsed = [c for c in outcome.citations if c.is_endorsed]
+            actual_refs_set = {_norm_ref(c.short_code, c.canonical_ref) for c in endorsed}
+            actual_refs_display = sorted({f"{c.short_code}:{c.canonical_ref}" for c in endorsed})
+            all_returned_refs = {_norm_ref(c.short_code, c.canonical_ref) for c in outcome.citations}
+            unsupported_count = sum(
+                1 for c in endorsed if c.verification_status not in {"verified_exact", "verified_normalized"}
+            )
+            answer_preview = outcome.answer[:280]
+            refusal_reason = outcome.refusal_reason
+            fallback_note = (
+                f" [fallback: {outcome.retrieval_diagnostics['llm_fallback_reason']}]"
+                if outcome.retrieval_diagnostics.get("llm_fallback_reason")
+                else ""
+            )
+        except Exception as exc:
+            logger.error("Evaluation question failed", extra={"extra_fields": {"qid": qid, "error": str(exc)}})
+            latency_ms = int((time.perf_counter() - t_q) * 1000)
+            actual_refusal = True
+            endorsed = []
+            actual_refs_set = set()
+            actual_refs_display = []
+            all_returned_refs = set()
+            unsupported_count = 0
+            answer_preview = f"Pipeline error on {qid}: {exc}"
+            refusal_reason = "pipeline_error"
+            fallback_note = f" [pipeline_error: {exc}]"
 
-        # Retrieval recall checks all returned citations (endorsed OR unendorsed) + diagnostics
-        all_returned_refs = {_norm_ref(c.short_code, c.canonical_ref) for c in outcome.citations}
-
-        unsupported_count = sum(
-            1 for c in endorsed if c.verification_status not in {"verified_exact", "verified_normalized"}
-        )
+        latencies.append(latency_ms)
         total_endorsed_citations += len(endorsed)
         total_unsupported_citations += unsupported_count
 
@@ -98,7 +136,11 @@ def run_evaluation(
                 false_acceptances += 1
             c_hit = refusal_match
             r_hit = refusal_match
-            notes = "Correctly refused." if actual_refusal else f"FALSE ACCEPTANCE (expected refusal, got {outcome.status})."
+            notes = (
+                f"Correctly refused ({refusal_reason}).{fallback_note}"
+                if actual_refusal
+                else f"FALSE ACCEPTANCE (expected refusal).{fallback_note}"
+            )
         else:
             total_answerable += 1
             matched = expected_set & actual_refs_set
@@ -114,9 +156,9 @@ def run_evaluation(
             precision_scores.append(prec)
             recall_scores.append(rec)
             notes = (
-                f"Matched {len(matched)}/{len(expected_set)} expected citation(s)."
+                f"Matched {len(matched)}/{len(expected_set)} expected citation(s).{fallback_note}"
                 if not actual_refusal
-                else f"Unexpected refusal ({outcome.refusal_reason})."
+                else f"Unexpected refusal ({refusal_reason}).{fallback_note}"
             )
 
         per_question.append(
@@ -128,18 +170,30 @@ def run_evaluation(
                 "expected_refusal": expected_refusal,
                 "actual_refs": actual_refs_display,
                 "actual_refusal": actual_refusal,
-                "retrieved_refs": sorted({f"{c.short_code}:{c.canonical_ref}" for c in outcome.citations}),
+                "retrieved_refs": sorted({f"{c.short_code}:{c.canonical_ref}" for c in outcome.citations})
+                if refusal_reason != "pipeline_error"
+                else [],
                 "citation_hit": c_hit,
                 "retrieval_hit": r_hit,
                 "refusal_match": refusal_match,
                 "unsupported_count": unsupported_count,
-                "latency_ms": outcome.latency_ms,
-                "answer_preview": outcome.answer[:280],
+                "latency_ms": latency_ms,
+                "answer_preview": answer_preview,
                 "notes": notes,
             }
         )
 
-    total_q = len(questions)
+        if progress_cb is not None:
+            progress_cb(idx, total_q, qid, time.perf_counter() - t_run_start)
+
+    # Honest reporting of actual dominant mode used during the run
+    if mode_counts:
+        mode_used = max(mode_counts.items(), key=lambda kv: kv[1])[0]
+        if fallback_count > 0 and mode_used != "extractive":
+            mode_used = f"{mode_used} ({fallback_count} fallback)"
+    else:
+        mode_used = settings.llm_provider
+
     citation_accuracy = (citation_hits / total_answerable * 100.0) if total_answerable else 0.0
     citation_precision = (sum(precision_scores) / len(precision_scores) * 100.0) if precision_scores else 0.0
     citation_recall = (sum(recall_scores) / len(recall_scores) * 100.0) if recall_scores else 0.0
