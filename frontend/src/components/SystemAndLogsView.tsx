@@ -8,12 +8,18 @@ export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
   const [logs, setLogs] = useState<LogsResponse | null>(null)
   const [rebuilding, setRebuilding] = useState(false)
   const [rebuildMsg, setRebuildMsg] = useState<string | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
   async function refresh() {
-    if (tab === 'settings') {
-      setStatus(await apiFetch<SystemStatus>('/api/system/status'))
-    } else {
-      setLogs(await apiFetch<LogsResponse>('/api/system/logs'))
+    setLoadError(null)
+    try {
+      if (tab === 'settings') {
+        setStatus(await apiFetch<SystemStatus>('/api/system/status'))
+      } else {
+        setLogs(await apiFetch<LogsResponse>('/api/system/logs'))
+      }
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Unable to load system data.')
     }
   }
 
@@ -49,6 +55,9 @@ export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
           <p className="text-xs text-slate-500">Secrets are managed exclusively via environment variables (.env) and never exposed in the UI.</p>
         </div>
 
+        {loadError && (
+          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">{loadError}</div>
+        )}
         {status && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2">
@@ -121,6 +130,9 @@ export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
         </button>
       </div>
 
+      {loadError && (
+        <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">{loadError}</div>
+      )}
       {logs && (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

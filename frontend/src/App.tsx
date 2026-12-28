@@ -20,7 +20,7 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react'
-import { apiFetch, badgeForStatus, setCsrfToken } from './api'
+import { apiFetch, badgeForStatus, setCsrfToken, setUnauthorizedHandler } from './api'
 import { LoginView } from './components/LoginView'
 import { LibraryView } from './components/LibraryView'
 import { SectionBrowserView } from './components/SectionBrowserView'
@@ -87,6 +87,7 @@ function pairMessages(messages: ThreadMessage[]): BriefPair[] {
 export default function App() {
   const [authChecked, setAuthChecked] = useState(false)
   const [user, setUser] = useState<UserInfo | null>(null)
+  const [sessionNotice, setSessionNotice] = useState<string | null>(null)
   const [tab, setTab] = useState<NavTab>('workspace')
 
   const [documents, setDocuments] = useState<CorpusDocument[]>([])
@@ -124,10 +125,24 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    setUnauthorizedHandler((reason) => {
+      setUser(null)
+      setMatters([])
+      setThreads([])
+      setMessages([])
+      setActiveMatterId(null)
+      setActiveThreadId(null)
+      setSessionNotice(reason)
+    })
+    return () => setUnauthorizedHandler(null)
+  }, [])
+
+  useEffect(() => {
     apiFetch<{ user: UserInfo; csrf_token: string }>('/api/auth/me')
       .then((res) => {
         setCsrfToken(res.csrf_token)
         setUser(res.user)
+        setSessionNotice(null)
       })
       .catch(() => setUser(null))
       .finally(() => setAuthChecked(true))
@@ -374,7 +389,15 @@ export default function App() {
   }
 
   if (!user) {
-    return <LoginView onAuthenticated={(u) => setUser(u)} />
+    return (
+      <LoginView
+        notice={sessionNotice}
+        onAuthenticated={(u) => {
+          setSessionNotice(null)
+          setUser(u)
+        }}
+      />
+    )
   }
 
   const totalUnits = documents.reduce((sum, d) => sum + (d.unit_count || 0), 0)

@@ -5,9 +5,10 @@ import type { UserInfo } from '../types'
 
 interface Props {
   onAuthenticated: (user: UserInfo) => void
+  notice?: string | null
 }
 
-export function LoginView({ onAuthenticated }: Props) {
+export function LoginView({ onAuthenticated, notice }: Props) {
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [email, setEmail] = useState('associate@lextrace.local')
   const [password, setPassword] = useState('')
@@ -146,6 +147,12 @@ export function LoginView({ onAuthenticated }: Props) {
                 Register
               </button>
             </div>
+
+            {notice && (
+              <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+                {notice}
+              </div>
+            )}
 
             {error && (
               <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">

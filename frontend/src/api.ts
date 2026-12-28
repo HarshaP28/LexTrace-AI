@@ -1,7 +1,12 @@
 let csrfToken = ''
+let unauthorizedHandler: ((reason: string) => void) | null = null
 
 export function setCsrfToken(token: string) {
   csrfToken = token
+}
+
+export function setUnauthorizedHandler(fn: ((reason: string) => void) | null) {
+  unauthorizedHandler = fn
 }
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -27,6 +32,16 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
           (data as { detail?: string }).detail ||
           `HTTP ${resp.status}`
         : `HTTP ${resp.status}`
+    // Automatically redirect to Sign In if session expired or server restarted (except auth check/login itself)
+    if (
+      resp.status === 401 &&
+      !path.startsWith('/api/auth/login') &&
+      !path.startsWith('/api/auth/register') &&
+      !path.startsWith('/api/auth/me')
+    ) {
+      csrfToken = ''
+      unauthorizedHandler?.('Your session expired or the server restarted. Please sign in again to continue.')
+    }
     throw new Error(msg)
   }
   return data as T
