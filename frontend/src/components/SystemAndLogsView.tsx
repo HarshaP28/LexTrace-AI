@@ -6,20 +6,26 @@ import type { LogsResponse, SystemStatus } from '../types'
 export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
   const [status, setStatus] = useState<SystemStatus | null>(null)
   const [logs, setLogs] = useState<LogsResponse | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [lastUpdated, setLastUpdated] = useState<string | null>(null)
   const [rebuilding, setRebuilding] = useState(false)
   const [rebuildMsg, setRebuildMsg] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
 
   async function refresh() {
+    setLoading(true)
     setLoadError(null)
     try {
       if (tab === 'settings') {
-        setStatus(await apiFetch<SystemStatus>('/api/system/status'))
+        setStatus(await apiFetch<SystemStatus>('/api/system/status', { timeoutMs: 20000 }))
       } else {
-        setLogs(await apiFetch<LogsResponse>('/api/system/logs'))
+        setLogs(await apiFetch<LogsResponse>('/api/system/logs', { timeoutMs: 20000 }))
       }
+      setLastUpdated(new Date().toLocaleTimeString())
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Unable to load system data.')
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -34,6 +40,7 @@ export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
     try {
       const res = await apiFetch<{ indexed_chunks: number; model: string }>('/api/system/embeddings/rebuild', {
         method: 'POST',
+        timeoutMs: 180000,
       })
       setRebuildMsg(`Rebuilt ONNX index (${res.model}): ${res.indexed_chunks} chunks.`)
       await refresh()
@@ -47,16 +54,42 @@ export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
   if (tab === 'settings') {
     return (
       <div className="p-6 max-w-4xl mx-auto space-y-5">
-        <div className="border-b border-slate-200 pb-3">
-          <h2 className="text-lg font-semibold text-navy-900 flex items-center gap-2">
-            <Server className="w-5 h-5 text-brass-500" />
-            Model Settings &amp; System Status
-          </h2>
-          <p className="text-xs text-slate-500">Secrets are managed exclusively via environment variables (.env) and never exposed in the UI.</p>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div>
+            <h2 className="text-lg font-semibold text-navy-900 flex items-center gap-2">
+              <Server className="w-5 h-5 text-brass-500" />
+              Model Settings &amp; System Status
+            </h2>
+            <p className="text-xs text-slate-500">Secrets are managed exclusively via environment variables (.env) and never exposed in the UI.</p>
+          </div>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => void refresh()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 text-xs bg-white hover:bg-slate-50 disabled:opacity-60"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            {loading ? 'Refreshing…' : 'Refresh'}
+          </button>
         </div>
 
         {loadError && (
-          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">{loadError}</div>
+          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center justify-between gap-3">
+            <span>{loadError}</span>
+            <button
+              type="button"
+              onClick={() => void refresh()}
+              className="px-2.5 py-1 rounded bg-white border border-rose-300 text-rose-800 font-medium hover:bg-rose-100 shrink-0"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+        {loading && !status && !loadError && (
+          <div className="bg-white rounded-xl border border-slate-200 p-8 flex items-center justify-center gap-2 text-xs text-slate-600">
+            <Loader2 className="w-4 h-4 animate-spin text-navy-900" />
+            Loading system status…
+          </div>
         )}
         {status && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -117,21 +150,45 @@ export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
 
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-5">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
         <div>
           <h2 className="text-lg font-semibold text-navy-900 flex items-center gap-2">
             <Activity className="w-5 h-5 text-brass-500" />
             Usage, Latency &amp; Tool Execution Logs
           </h2>
-          <p className="text-xs text-slate-500">Privacy-conscious operational logs (no secrets, passwords, or private legal text).</p>
+          <p className="text-xs text-slate-500">
+            Privacy-conscious operational logs (no secrets, passwords, or private legal text).
+            {lastUpdated ? ` · Updated ${lastUpdated}` : ''}
+          </p>
         </div>
-        <button type="button" onClick={() => void refresh()} className="px-3 py-1.5 rounded border border-slate-300 text-xs bg-white hover:bg-slate-50">
-          Refresh
+        <button
+          type="button"
+          disabled={loading}
+          onClick={() => void refresh()}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 text-xs bg-white hover:bg-slate-50 disabled:opacity-60 shrink-0"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          {loading ? 'Refreshing…' : 'Refresh'}
         </button>
       </div>
 
       {loadError && (
-        <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">{loadError}</div>
+        <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center justify-between gap-3">
+          <span>{loadError}</span>
+          <button
+            type="button"
+            onClick={() => void refresh()}
+            className="px-2.5 py-1 rounded bg-white border border-rose-300 text-rose-800 font-medium hover:bg-rose-100 shrink-0"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+      {loading && !logs && !loadError && (
+        <div className="bg-white rounded-xl border border-slate-200 p-8 flex items-center justify-center gap-2 text-xs text-slate-600">
+          <Loader2 className="w-4 h-4 animate-spin text-navy-900" />
+          Loading operational logs…
+        </div>
       )}
       {logs && (
         <>
@@ -164,14 +221,22 @@ export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
                   <tr><th className="px-3 py-2">Request</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Mode</th><th className="px-3 py-2">Latency</th></tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {logs.audit_logs.map((a) => (
-                    <tr key={a.id}>
-                      <td className="px-3 py-1.5 font-mono text-slate-600">{a.request_id}</td>
-                      <td className="px-3 py-1.5 font-medium">{a.status}</td>
-                      <td className="px-3 py-1.5 text-slate-500">{a.provider || '—'}</td>
-                      <td className="px-3 py-1.5 font-mono">{a.latency_ms ?? 0} ms</td>
+                  {logs.audit_logs.length === 0 ? (
+                    <tr>
+                      <td colSpan={4} className="px-3 py-6 text-center text-slate-400 italic">
+                        No research queries recorded yet. Ask a question in the Research tab to populate audit logs.
+                      </td>
                     </tr>
-                  ))}
+                  ) : (
+                    logs.audit_logs.map((a) => (
+                      <tr key={a.id}>
+                        <td className="px-3 py-1.5 font-mono text-slate-600">{a.request_id}</td>
+                        <td className="px-3 py-1.5 font-medium">{a.status}</td>
+                        <td className="px-3 py-1.5 text-slate-500">{a.provider || '—'}</td>
+                        <td className="px-3 py-1.5 font-mono">{a.latency_ms ?? 0} ms</td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
@@ -183,13 +248,21 @@ export function SystemAndLogsView({ tab }: { tab: 'settings' | 'logs' }) {
                   <tr><th className="px-3 py-2">Tool</th><th className="px-3 py-2">Summary</th><th className="px-3 py-2">Time</th></tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {logs.tool_logs.map((t) => (
-                    <tr key={t.id}>
-                      <td className="px-3 py-1.5 font-mono text-navy-900">{t.tool_name}</td>
-                      <td className="px-3 py-1.5 text-slate-600 max-w-[220px] truncate" title={t.result_summary}>{t.result_summary}</td>
-                      <td className="px-3 py-1.5 font-mono">{t.duration_ms} ms</td>
+                  {logs.tool_logs.length === 0 ? (
+                    <tr>
+                      <td colSpan={3} className="px-3 py-6 text-center text-slate-400 italic">
+                        No bounded tool call traces recorded yet.
+                      </td>
                     </tr>
-                  ))}
+                  ) : (
+                    logs.tool_logs.map((t) => (
+                      <tr key={t.id}>
+                        <td className="px-3 py-1.5 font-mono text-navy-900">{t.tool_name}</td>
+                        <td className="px-3 py-1.5 text-slate-600 max-w-[220px] truncate" title={t.result_summary}>{t.result_summary}</td>
+                        <td className="px-3 py-1.5 font-mono">{t.duration_ms} ms</td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>

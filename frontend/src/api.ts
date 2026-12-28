@@ -9,20 +9,37 @@ export function setUnauthorizedHandler(fn: ((reason: string) => void) | null) {
   unauthorizedHandler = fn
 }
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const headers = new Headers(init.headers)
-  const method = (init.method || 'GET').toUpperCase()
+export async function apiFetch<T>(
+  path: string,
+  init: RequestInit & { timeoutMs?: number } = {},
+): Promise<T> {
+  const { timeoutMs, ...fetchInit } = init
+  const headers = new Headers(fetchInit.headers)
+  const method = (fetchInit.method || 'GET').toUpperCase()
   if (csrfToken && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
     headers.set('X-CSRF-Token', csrfToken)
   }
-  if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
+  if (fetchInit.body && !(fetchInit.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
-  const resp = await fetch(path, {
-    ...init,
-    headers,
-    credentials: 'include',
-  })
+  const controller = timeoutMs && timeoutMs > 0 ? new AbortController() : null
+  const timer = controller ? window.setTimeout(() => controller.abort(), timeoutMs) : null
+  let resp: Response
+  try {
+    resp = await fetch(path, {
+      ...fetchInit,
+      headers,
+      credentials: 'include',
+      signal: controller?.signal ?? fetchInit.signal,
+    })
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new Error('Request timed out while waiting for the server. Please check server status and retry.')
+    }
+    throw err
+  } finally {
+    if (timer !== null) window.clearTimeout(timer)
+  }
   const ct = resp.headers.get('content-type') || ''
   const data = ct.includes('application/json') ? await resp.json() : await resp.text()
   if (!resp.ok) {
