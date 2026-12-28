@@ -3,7 +3,7 @@
 **Assessment:** CEHPOINT — AI Engineering Intern (LLM Agents & Tool Use)  
 **Project:** LexTrace AI — Cited Legal Research Assistant for Indian IT & Data Protection Law  
 **Version:** `v1.2.0`  
-**Live URL:** `[PASTE_YOUR_RENDER_URL_AFTER_PUSHING]`  
+**Live URL:** https://lextrace-ai.onrender.com  
 **Demo Video (5–8 min):** `[PASTE_YOUR_VIDEO_LINK]`
 
 ---

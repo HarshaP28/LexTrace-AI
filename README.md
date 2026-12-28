@@ -12,6 +12,8 @@
   <img src="frontend/public/images/verified-corpus.png" alt="LexTrace AI — End-to-End Bounded Workflow Diagram" width="100%" />
 </p>
 
+**Live Demo:** https://lextrace-ai.onrender.com · **Repository:** https://github.com/HarshaP28/LexTrace-AI
+
 > **Disclaimer:** LexTrace AI is a professional legal research tool, **not** legal advice. Verify final citations and commencement notifications against official Gazette publications.
 
 ---
